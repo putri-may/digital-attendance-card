@@ -1,1 +1,277 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Attendance Card - The Web3 Year End Gathering</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <script src="https://cloudflare.com"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; }
+    body {
+      background-color: #0b0e14;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px 15px;
+      min-height: 100vh;
+    }
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+      max-width: 900px;
+      width: 100%;
+    }
+    .form-box {
+      background: #181a20;
+      padding: 25px;
+      border-radius: 16px;
+      border: 1px solid #2b3139;
+      flex: 1;
+      min-width: 300px;
+      max-width: 400px;
+      height: fit-content;
+    }
+    .form-box h2 { color: #f0b90b; font-size: 18px; margin-bottom: 18px; text-align: center; }
+    .input-group { margin-bottom: 15px; }
+    .input-group label { display: block; font-size: 12px; color: #b7bdc6; margin-bottom: 6px; font-weight: 600; }
+    .input-group input[type="text"], .input-group input[type="file"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #474d57;
+      background: #0b0e14;
+      color: #fff;
+      font-size: 14px;
+    }
+    .input-group input[type="text"]:focus { outline: none; border-color: #f0b90b; }
+    .btn-download {
+      width: 100%;
+      padding: 14px;
+      background: #f0b90b;
+      color: #181a20;
+      font-weight: 800;
+      font-size: 14px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: 0.2s;
+    }
+    .btn-download:hover { background: #fcd535; }
+
+    .card-wrapper {
+      background: #14171f;
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+      width: 360px;
+      height: 640px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .card-wrapper::before {
+      content: "";
+      position: absolute;
+      top: 40px; left: 0; width: 18px; height: 2px; background: #f0b90b; opacity: 0.6;
+    }
+    .card-wrapper::after {
+      content: "";
+      position: absolute;
+      bottom: 120px; right: 0; width: 18px; height: 2px; background: #f0b90b; opacity: 0.6;
+    }
+    .card-inner {
+      width: 100%;
+      height: 100%;
+      border: 2px solid #f0b90b;
+      border-radius: 22px;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      background: #14171f;
+    }
+    .top-bar {
+      width: 85%;
+      height: 5px;
+      background: #f0b90b;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+    .presenter { color: #f0b90b; font-size: 13px; font-weight: 700; letter-spacing: 1px; }
+    .presents-sub { color: #ffffff; font-size: 8px; font-weight: 600; letter-spacing: 1.5px; margin-top: 2px; }
+    .main-title { margin-top: 12px; font-size: 22px; font-weight: 800; line-height: 1.2; letter-spacing: 0.5px; }
+    .main-title span { color: #f0b90b; display: block; }
+    .subtitle { color: #b7bdc6; font-size: 11px; margin-top: 6px; font-weight: 500; }
+
+    .photo-outer {
+      width: 175px;
+      height: 175px;
+      border-radius: 50%;
+      border: 2px solid #f0b90b;
+      padding: 5px;
+      margin: 14px 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .photo-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      background: #1e2329;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .photo-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .user-name {
+      font-size: 22px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      word-break: break-word;
+    }
+    .user-role {
+      color: #f0b90b;
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 3px;
+    }
+
+    .event-info { margin-top: 10px; }
+    .info-label { font-size: 8px; color: #b7bdc6; letter-spacing: 1.5px; font-weight: 600; }
+    .info-value { font-size: 13px; font-weight: 800; margin-top: 2px; letter-spacing: 0.5px; }
+    .venue-box { margin-top: 8px; }
+
+    .partner-box { margin-top: 10px; display: flex; flex-direction: column; align-items: center; }
+    .partner-label { color: #f0b90b; font-size: 8px; font-weight: 700; letter-spacing: 1px; margin-bottom: 6px; }
+    .partner-logo {
+      width: 65px;
+      height: 65px;
+      background: #0b0e14;
+      border-radius: 6px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+    .partner-logo img { width: 100%; height: 100%; object-fit: contain; }
+    .partner-name { font-size: 8px; font-weight: 700; margin-top: 5px; letter-spacing: 0.5px; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="form-box">
+      <h2>Buat Kartu Absensi Anda</h2>
+      <div class="input-group">
+        <label>1. Unggah Foto Profil</label>
+        <input type="file" id="uploadPhoto" accept="image/*">
+      </div>
+      <div class="input-group">
+        <label>2. Nama Lengkap / Panggilan</label>
+        <input type="text" id="inputName" placeholder="Contoh: Putri May" maxlength="25">
+      </div>
+      <div class="input-group">
+        <label>3. Peran / Komunitas</label>
+        <input type="text" id="inputRole" placeholder="Contoh: Web3 Enthusiast / Member" maxlength="35">
+      </div>
+      <button class="btn-download" onclick="downloadCard()">UNDUH KARTU ABSENSI</button>
+    </div>
+
+    <div class="card-wrapper" id="attendanceCard">
+      <div class="card-inner">
+        <div class="top-bar"></div>
+        <div>
+          <div class="presenter">BINANCE ACADEMY</div>
+          <div class="presents-sub">PRESENTS</div>
+          <div class="main-title">THE WEB3 YEAR<span>END GATHERING</span></div>
+          <div class="subtitle">One last meetup before 2027</div>
+        </div>
+
+        <div class="photo-outer">
+          <div class="photo-inner">
+            <img id="previewPhoto" src="data:image/svg+xml;utf8,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><rect width='100' height='100' fill='%231e2329'/><circle cx='50' cy='38' r='16' fill='%23f0b90b'/><path d='M24 82 C24 64, 76 64, 76 82 Z' fill='%23f0b90b'/></svg>" alt="Foto Peserta">
+          </div>
+        </div>
+
+        <div>
+          <div class="user-name" id="previewName">YOUR NAME</div>
+          <div class="user-role" id="previewRole">Your role / community</div>
+        </div>
+
+        <div class="event-info">
+          <div class="info-label">DATE</div>
+          <div class="info-value">16 DECEMBER 2026</div>
+          <div class="venue-box">
+            <div class="info-label">VENUE</div>
+            <div class="info-value">PAOPIA COFFEE, PANGO</div>
+          </div>
+        </div>
+
+        <div class="partner-box">
+          <div class="partner-label">COMMUNITY PARTNER</div>
+          <div class="partner-logo">
+            <img src="logo-abc.png" alt="ABC Logo" onerror="this.style.display='none'">
+          </div>
+          <div class="partner-name">ACEH BLOCKCHAIN COMMUNITY</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const inputName = document.getElementById('inputName');
+    const inputRole = document.getElementById('inputRole');
+    const uploadPhoto = document.getElementById('uploadPhoto');
+    const previewName = document.getElementById('previewName');
+    const previewRole = document.getElementById('previewRole');
+    const previewPhoto = document.getElementById('previewPhoto');
+
+    inputName.addEventListener('input', () => {
+      previewName.textContent = inputName.value.trim() || 'YOUR NAME';
+    });
+
+    inputRole.addEventListener('input', () => {
+      previewRole.textContent = inputRole.value.trim() || 'Your role / community';
+    });
+
+    uploadPhoto.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          previewPhoto.src = event.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    function downloadCard() {
+      const card = document.getElementById('attendanceCard');
+      html2canvas(card, { scale: 3, useCORS: true }).then(canvas => {
+        const link = document.createElement('a');
+        const userName = (inputName.value.trim() || 'peserta').replace(/\s+/g, '_');
+        link.download = `Attendance_Card_${userName}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      });
+    }
+  </script>
+</body>
+</html>
 
