@@ -175,12 +175,19 @@
       const aspect = userImg.width / userImg.height;
       let drawW = radius * 2;
       let drawH = radius * 2;
+      let offsetX = centerX - drawW / 2;
+      let offsetY = centerY - drawH / 2;
+
       if (aspect > 1) {
+        // Foto mendatar (landscape)
         drawW = drawH * aspect;
+        offsetX = centerX - drawW / 2;
       } else {
+        // Foto tegak (portrait) - fokus ke bagian atas (kepala) agar tidak terpotong
         drawH = drawW / aspect;
+        offsetY = (centerY - radius) - (drawH - radius * 2) * 0.15;
       }
-      ctx.drawImage(userImg, centerX - drawW / 2, centerY - drawH / 2, drawW, drawH);
+      ctx.drawImage(userImg, offsetX, offsetY, drawW, drawH);
     } else {
       ctx.fillStyle = '#888888';
       ctx.font = '24px sans-serif';
