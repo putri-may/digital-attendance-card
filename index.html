@@ -46,8 +46,8 @@ canvas:active{cursor:grabbing}
 const canvas=document.getElementById('kartuCanvas'),ctx=canvas.getContext('2d'),inputFoto=document.getElementById('inputFoto'),inputNama=document.getElementById('inputNama'),inputPeran=document.getElementById('inputPeran'),btnUnduh=document.getElementById('btnUnduh'),posY=document.getElementById('posY'),posX=document.getElementById('posX'),zoomFoto=document.getElementById('zoomFoto');
 let userImg=null,isDragging=false,startX=0,startY=0;
 
-const logoBinance=new Image();logoBinance.src='logo-binance.npg';logoBinance.onload=gambarKartu;
-const logoABC=new Image();logoABC.src='logo-abc.npg';logoABC.onload=gambarKartu;
+const logoBinance=new Image();logoBinance.src='logo-binace.png.jpeg';logoBinance.onload=gambarKartu;
+const logoABC=new Image();logoABC.src='logo-abc.png.jpeg';logoABC.onload=gambarKartu;
 
 function berlian(x,y,s,c){ctx.save();ctx.translate(x,y);ctx.rotate(Math.PI/4);ctx.fillStyle=c;ctx.fillRect(-s/2,-s/2,s,s);ctx.restore()}
 
