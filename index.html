@@ -6,21 +6,21 @@
 <title>Digital Attendance Card - Coffee Chat Aceh</title>
 <style>
 *{box-sizing:border-box;font-family:'Segoe UI',sans-serif}
-body{background:#0b0c10;color:#fff;display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0;padding:20px}
+body{background:#090a0d;color:#fff;display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0;padding:20px}
 .container{display:flex;flex-wrap:wrap;gap:30px;max-width:920px;width:100%;justify-content:center;align-items:flex-start}
-.form-box{background:#16181f;padding:28px;border-radius:12px;width:100%;max-width:380px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.form-box{background:#14161c;padding:28px;border-radius:12px;width:100%;max-width:380px;box-shadow:0 8px 24px rgba(0,0,0,.6);border:1px solid #262933}
 .form-box h2{color:#f3ba2f;text-align:center;margin-top:0;font-size:20px}
 .form-group{margin-bottom:15px}
 .form-group label{display:block;font-size:13px;color:#ccc;margin-bottom:6px}
-.form-group input[type="text"],.form-group input[type="file"]{width:100%;padding:10px 12px;background:#0b0c10;border:1px solid #2e3340;border-radius:6px;color:#fff;font-size:14px}
-.slider-controls{background:#0b0c10;padding:12px;border-radius:8px;border:1px solid #2e3340;margin-bottom:15px}
+.form-group input[type="text"],.form-group input[type="file"]{width:100%;padding:10px 12px;background:#090a0d;border:1px solid #2e3340;border-radius:6px;color:#fff;font-size:14px}
+.slider-controls{background:#090a0d;padding:12px;border-radius:8px;border:1px solid #2e3340;margin-bottom:15px}
 .hint-text{font-size:11px;color:#a0a5b1;margin-bottom:8px;display:block}
 .slider-row{margin-bottom:8px}.slider-row:last-child{margin-bottom:0}
 .slider-row label{font-size:12px;color:#f3ba2f;display:block;margin-bottom:3px}
 input[type="range"]{width:100%;accent-color:#f3ba2f;cursor:pointer}
-.btn-download{width:100%;padding:14px;background:linear-gradient(135deg,#f8d058,#e0a11b);color:#111319;font-weight:800;border:none;border-radius:6px;cursor:pointer;font-size:14px;margin-top:6px;box-shadow:0 4px 15px rgba(243,186,47,.3)}
+.btn-download{width:100%;padding:14px;background:linear-gradient(135deg,#fce07b,#d69412);color:#090a0d;font-weight:800;border:none;border-radius:6px;cursor:pointer;font-size:14px;margin-top:6px;box-shadow:0 4px 15px rgba(243,186,47,.25)}
 .btn-download:hover{filter:brightness(1.08)}
-.preview-box{background:#16181f;padding:12px;border-radius:18px;box-shadow:0 12px 35px rgba(0,0,0,.7);display:flex;justify-content:center}
+.preview-box{background:#000000;padding:12px;border-radius:18px;box-shadow:0 15px 40px rgba(0,0,0,.85);display:flex;justify-content:center;border:1px solid #2a2416}
 canvas{width:340px;height:auto;border-radius:14px;display:block;cursor:grab;touch-action:none}
 canvas:active{cursor:grabbing}
 </style>
@@ -40,7 +40,7 @@ canvas:active{cursor:grabbing}
     <div class="form-group"><label>3. Peran (Role)</label><input type="text" id="inputPeran" placeholder="Contoh: Member / Speaker"></div>
     <button class="btn-download" id="btnUnduh">UNDUH KARTU ABSENSI</button>
   </div>
-  <div class="preview-box"><canvas id="kartuCanvas" width="720" height="1160"></canvas></div>
+  <div class="preview-box"><canvas id="kartuCanvas" width="720" height="1140"></canvas></div>
 </div>
 <script>
 const canvas=document.getElementById('kartuCanvas'),ctx=canvas.getContext('2d'),inputFoto=document.getElementById('inputFoto'),inputNama=document.getElementById('inputNama'),inputPeran=document.getElementById('inputPeran'),btnUnduh=document.getElementById('btnUnduh'),posY=document.getElementById('posY'),posX=document.getElementById('posX'),zoomFoto=document.getElementById('zoomFoto');
@@ -52,58 +52,89 @@ const logoABC=new Image();logoABC.src='logo-abc.png.jpeg';logoABC.onload=gambarK
 function berlian(x,y,s,c){ctx.save();ctx.translate(x,y);ctx.rotate(Math.PI/4);ctx.fillStyle=c;ctx.fillRect(-s/2,-s/2,s,s);ctx.restore()}
 
 function gambarKartu(){
-  const w=canvas.width,h=canvas.height,grad=ctx.createLinearGradient(0,0,w,h);
-  grad.addColorStop(0,'#FCE07B');grad.addColorStop(0.45,'#F3BA2F');grad.addColorStop(1,'#D69412');
-  ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);
+  const w=canvas.width,h=canvas.height;
 
-  berlian(640,210,140,'rgba(0,0,0,0.06)');berlian(75,760,190,'rgba(0,0,0,0.06)');berlian(650,950,110,'rgba(255,255,255,0.18)');
-  ctx.strokeStyle='rgba(17,19,25,0.25)';ctx.lineWidth=3;ctx.strokeRect(28,28,w-56,h-56);
+  // Latar Belakang Hitam Pekat agar kotak hitam logo menyatu mulus
+  ctx.fillStyle='#000000';ctx.fillRect(0,0,w,h);
+
+  // Pendaran Cahaya Emas Halus di Tengah (Luxury Gold Glow)
+  const glow=ctx.createRadialGradient(w/2,450,40,w/2,450,480);
+  glow.addColorStop(0,'rgba(243,186,47,0.16)');
+  glow.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
+
+  // Ornamen Berlian Emas Transparan di Sudut
+  berlian(650,180,130,'rgba(243,186,47,0.05)');
+  berlian(70,820,170,'rgba(243,186,47,0.05)');
+
+  // Bingkai Emas Ganda Mewah
+  const goldGrad=ctx.createLinearGradient(0,0,w,h);
+  goldGrad.addColorStop(0,'#FCE07B');goldGrad.addColorStop(0.5,'#F3BA2F');goldGrad.addColorStop(1,'#B87D0E');
+  ctx.strokeStyle=goldGrad;ctx.lineWidth=4;ctx.strokeRect(26,26,w-52,h-52);
+  ctx.strokeStyle='rgba(243,186,47,0.3)';ctx.lineWidth=1.5;ctx.strokeRect(36,36,w-72,h-72);
+
   ctx.textAlign='center';
 
+  // 1. Logo Binance Academy (Ukuran Proporsional & Menyatu)
   if(logoBinance.complete&&logoBinance.naturalWidth>0){
-    const bW=340,bH=bW*(logoBinance.naturalHeight/logoBinance.naturalWidth),bX=(w-bW)/2,bY=55;
-    ctx.save();ctx.beginPath();ctx.roundRect(bX,bY,bW,bH,10);ctx.clip();ctx.drawImage(logoBinance,bX,bY,bW,bH);ctx.restore();
-    ctx.beginPath();ctx.roundRect(bX,bY,bW,bH,10);ctx.strokeStyle='#111319';ctx.lineWidth=2;ctx.stroke();
+    const bW=235,bH=bW*(logoBinance.naturalHeight/logoBinance.naturalWidth),bX=(w-bW)/2,bY=58;
+    ctx.drawImage(logoBinance,bX,bY,bW,bH);
   }else{
-    ctx.fillStyle='#111319';ctx.font='800 24px sans-serif';ctx.fillText('BINANCE ACADEMY',w/2,100);
+    ctx.fillStyle='#F3BA2F';ctx.font='800 22px sans-serif';ctx.fillText('BINANCE ACADEMY',w/2,95);
   }
 
-  ctx.fillStyle='#111319';ctx.font='900 44px sans-serif';
-  ctx.fillText('THE WEB3 YEAR',w/2,200);ctx.fillText('END GATHERING',w/2,252);
-  ctx.fillStyle='#2B2618';ctx.font='600 21px sans-serif';ctx.fillText('One last meetup before 2027',w/2,290);
+  // Garis pemisah emas kecil
+  ctx.strokeStyle='#F3BA2F';ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(w/2-22,135);ctx.lineTo(w/2+22,135);ctx.stroke();
 
-  const cx=w/2,cy=465,r=140;
-  ctx.save();ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.closePath();ctx.fillStyle='#1A1D26';ctx.fill();ctx.clip();
+  // 2. Judul Acara (Gradasi Emas Terang)
+  ctx.fillStyle='#FCE07B';ctx.font='900 42px sans-serif';
+  ctx.fillText('THE WEB3 YEAR',w/2,188);
+  ctx.fillStyle='#FFFFFF';
+  ctx.fillText('END GATHERING',w/2,238);
+  ctx.fillStyle='#B8B29E';ctx.font='500 20px sans-serif';ctx.fillText('One last meetup before 2027',w/2,276);
+
+  // 3. Lingkaran Foto Peserta
+  const cx=w/2,cy=450,r=136;
+  ctx.save();ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.closePath();ctx.fillStyle='#12141A';ctx.fill();ctx.clip();
   if(userImg){
     const asp=userImg.width/userImg.height,sc=parseFloat(zoomFoto.value),gx=parseFloat(posX.value),gy=parseFloat(posY.value);
     let bw=r*2,bh=r*2;if(asp>1)bw=bh*asp;else bh=bw/asp;
     const dw=bw*sc,dh=bh*sc;
     ctx.drawImage(userImg,(cx-dw/2)+gx,(cy-dh/2)+gy,dw,dh);
   }else{
-    ctx.fillStyle='#F3BA2F';ctx.beginPath();ctx.arc(cx,cy-25,42,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(cx,cy+95,78,Math.PI,0);ctx.fill();
+    ctx.fillStyle='#F3BA2F';ctx.beginPath();ctx.arc(cx,cy-22,40,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(cx,cy+92,75,Math.PI,0);ctx.fill();
   }
   ctx.restore();
 
-  ctx.beginPath();ctx.arc(cx,cy,r+5,0,Math.PI*2);ctx.strokeStyle='#111319';ctx.lineWidth=7;ctx.stroke();
-  ctx.save();ctx.setLineDash([10,8]);ctx.beginPath();ctx.arc(cx,cy,r+20,0,Math.PI*2);ctx.strokeStyle='#111319';ctx.lineWidth=3.5;ctx.stroke();ctx.restore();
+  // Ring Emas Ganda
+  ctx.beginPath();ctx.arc(cx,cy,r+5,0,Math.PI*2);ctx.strokeStyle=goldGrad;ctx.lineWidth=6;ctx.stroke();
+  ctx.save();ctx.setLineDash([8,8]);ctx.beginPath();ctx.arc(cx,cy,r+18,0,Math.PI*2);ctx.strokeStyle='rgba(243,186,47,0.65)';ctx.lineWidth=2.5;ctx.stroke();ctx.restore();
 
-  ctx.fillStyle='#111319';ctx.font='900 42px sans-serif';ctx.fillText(inputNama.value.trim()||'Your name',w/2,678);
-  ctx.fillStyle='#1E2028';ctx.font='700 24px sans-serif';ctx.fillText(inputPeran.value.trim()||'Your role',w/2,718);
-  ctx.fillStyle='#2B2618';ctx.font='600 20px sans-serif';ctx.fillText('will be attending at Coffee Chat Aceh',w/2,752);
+  // 4. Nama, Role, dan Teks Kehadiran
+  ctx.fillStyle='#FFFFFF';ctx.font='800 40px sans-serif';ctx.fillText(inputNama.value.trim()||'Your name',w/2,658);
+  ctx.fillStyle='#F3BA2F';ctx.font='700 23px sans-serif';ctx.fillText(inputPeran.value.trim()||'Your role',w/2,696);
+  ctx.fillStyle='#CCCCCC';ctx.font='400 19px sans-serif';ctx.fillText('will be attending at Coffee Chat Aceh',w/2,728);
 
-  ctx.fillStyle='#3D351E';ctx.font='800 15px sans-serif';ctx.fillText('D A T E',w/2,812);
-  ctx.fillStyle='#111319';ctx.font='800 23px sans-serif';ctx.fillText('20 December 2026',w/2,842);
-  ctx.fillStyle='#3D351E';ctx.font='800 15px sans-serif';ctx.fillText('V E N U E',w/2,894);
-  ctx.fillStyle='#111319';ctx.font='800 23px sans-serif';ctx.fillText('Paopia Coffee, Pango',w/2,924);
+  // Garis aksen tipis
+  ctx.strokeStyle='rgba(243,186,47,0.25)';ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.moveTo(w/2-90,755);ctx.lineTo(w/2+90,755);ctx.stroke();
 
-  ctx.fillStyle='#3D351E';ctx.font='800 15px sans-serif';ctx.fillText('C O M M U N I T Y   P A R T N E R',w/2,978);
+  // 5. Tanggal & Lokasi
+  ctx.fillStyle='#9E9680';ctx.font='700 14px sans-serif';ctx.fillText('D A T E',w/2,792);
+  ctx.fillStyle='#FCE07B';ctx.font='700 22px sans-serif';ctx.fillText('20 December 2026',w/2,820);
+
+  ctx.fillStyle='#9E9680';ctx.font='700 14px sans-serif';ctx.fillText('V E N U E',w/2,870);
+  ctx.fillStyle='#FCE07B';ctx.font='700 22px sans-serif';ctx.fillText('Paopia Coffee, Pango',w/2,898);
+
+  // 6. Community Partner & Logo Aceh Blockchain Community (Ukuran Proporsional)
+  ctx.fillStyle='#9E9680';ctx.font='700 13px sans-serif';ctx.fillText('C O M M U N I T Y   P A R T N E R',w/2,952);
 
   if(logoABC.complete&&logoABC.naturalWidth>0){
-    const aW=290,aH=aW*(logoABC.naturalHeight/logoABC.naturalWidth),aX=(w-aW)/2,aY=994;
-    ctx.save();ctx.beginPath();ctx.roundRect(aX,aY,aW,aH,12);ctx.clip();ctx.drawImage(logoABC,aX,aY,aW,aH);ctx.restore();
-    ctx.beginPath();ctx.roundRect(aX,aY,aW,aH,12);ctx.strokeStyle='#111319';ctx.lineWidth=2.5;ctx.stroke();
+    const aW=195,aH=aW*(logoABC.naturalHeight/logoABC.naturalWidth),aX=(w-aW)/2,aY=968;
+    ctx.drawImage(logoABC,aX,aY,aW,aH);
   }else{
-    ctx.fillStyle='#111319';ctx.font='800 20px sans-serif';ctx.fillText('ACEH BLOCKCHAIN COMMUNITY',w/2,1025);
+    ctx.fillStyle='#FFFFFF';ctx.font='700 18px sans-serif';ctx.fillText('ACEH BLOCKCHAIN COMMUNITY',w/2,1000);
   }
 }
 gambarKartu();
