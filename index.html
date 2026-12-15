@@ -48,6 +48,20 @@
       font-size: 14px;
     }
     .input-group input[type="text"]:focus { outline: none; border-color: #f0b90b; }
+    
+    .crop-controls {
+      background: #0b0e14;
+      border: 1px solid #2b3139;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 15px;
+      display: none;
+    }
+    .crop-controls p { font-size: 11px; color: #f0b90b; font-weight: 700; margin-bottom: 8px; }
+    .slider-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 11px; color: #b7bdc6; }
+    .slider-row span { width: 55px; }
+    .slider-row input[type="range"] { flex: 1; accent-color: #f0b90b; cursor: pointer; }
+
     .btn-download {
       width: 100%;
       padding: 14px;
@@ -58,7 +72,7 @@
       border: none;
       border-radius: 8px;
       cursor: pointer;
-      margin-top: 10px;
+      margin-top: 5px;
       transition: 0.2s;
     }
     .btn-download:hover { background: #fcd535; }
@@ -128,6 +142,7 @@
       border: 2px solid #ffffff;
       background: #1e2329;
       overflow: hidden;
+      position: relative;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -136,6 +151,8 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      transform-origin: center center;
+      transition: transform 0.05s linear;
     }
 
     .user-name {
@@ -159,18 +176,7 @@
 
     .partner-box { margin-top: 10px; display: flex; flex-direction: column; align-items: center; }
     .partner-label { color: #f0b90b; font-size: 8px; font-weight: 700; letter-spacing: 1px; margin-bottom: 6px; }
-    .partner-logo {
-      width: 65px;
-      height: 65px;
-      background: #0b0e14;
-      border-radius: 6px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      overflow: hidden;
-    }
-    .partner-logo img { width: 100%; height: 100%; object-fit: contain; }
-    .partner-name { font-size: 8px; font-weight: 700; margin-top: 5px; letter-spacing: 0.5px; }
+    .partner-name { font-size: 9px; font-weight: 800; margin-top: 2px; letter-spacing: 0.5px; }
   </style>
 </head>
 <body>
@@ -182,6 +188,23 @@
         <label>1. Unggah Foto Profil</label>
         <input type="file" id="uploadPhoto" accept="image/*">
       </div>
+
+      <div class="crop-controls" id="cropControls">
+        <p>Atur Posisi & Ukuran Foto:</p>
+        <div class="slider-row">
+          <span>Zoom</span>
+          <input type="range" id="zoomRange" min="1" max="2.5" step="0.05" value="1">
+        </div>
+        <div class="slider-row">
+          <span>Kiri/Kanan</span>
+          <input type="range" id="posXRange" min="-60" max="60" step="1" value="0">
+        </div>
+        <div class="slider-row">
+          <span>Atas/Bawah</span>
+          <input type="range" id="posYRange" min="-60" max="60" step="1" value="0">
+        </div>
+      </div>
+
       <div class="input-group">
         <label>2. Nama Lengkap / Panggilan</label>
         <input type="text" id="inputName" placeholder="Contoh: Putri May" maxlength="25">
@@ -216,7 +239,7 @@
 
         <div class="event-info">
           <div class="info-label">DATE</div>
-          <div class="info-value">16 DECEMBER 2026</div>
+          <div class="info-value">20 DECEMBER 2026</div>
           <div class="venue-box">
             <div class="info-label">VENUE</div>
             <div class="info-value">PAOPIA COFFEE, PANGO</div>
@@ -225,9 +248,6 @@
 
         <div class="partner-box">
           <div class="partner-label">COMMUNITY PARTNER</div>
-          <div class="partner-logo">
-            <img src="logo-abc.png" alt="ABC Logo" onerror="this.style.display='none'">
-          </div>
           <div class="partner-name">ACEH BLOCKCHAIN COMMUNITY</div>
         </div>
       </div>
@@ -241,6 +261,22 @@
     const previewName = document.getElementById('previewName');
     const previewRole = document.getElementById('previewRole');
     const previewPhoto = document.getElementById('previewPhoto');
+    
+    const cropControls = document.getElementById('cropControls');
+    const zoomRange = document.getElementById('zoomRange');
+    const posXRange = document.getElementById('posXRange');
+    const posYRange = document.getElementById('posYRange');
+
+    function updatePhotoTransform() {
+      const scale = zoomRange.value;
+      const x = posXRange.value;
+      const y = posYRange.value;
+      previewPhoto.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+    }
+
+    zoomRange.addEventListener('input', updatePhotoTransform);
+    posXRange.addEventListener('input', updatePhotoTransform);
+    posYRange.addEventListener('input', updatePhotoTransform);
 
     inputName.addEventListener('input', () => {
       previewName.textContent = inputName.value.trim() || 'YOUR NAME';
@@ -255,23 +291,3 @@
       if (file) {
         const reader = new FileReader();
         reader.onload = (event) => {
-          previewPhoto.src = event.target.result;
-        };
-        reader.readAsDataURL(file);
-      }
-    });
-
-    function downloadCard() {
-      const card = document.getElementById('attendanceCard');
-      html2canvas(card, { scale: 3, useCORS: true }).then(canvas => {
-        const link = document.createElement('a');
-        const userName = (inputName.value.trim() || 'peserta').replace(/\s+/g, '_');
-        link.download = `Attendance_Card_${userName}.png`;
-        link.href = canvas.toDataURL('image/png');
-        link.click();
-      });
-    }
-  </script>
-</body>
-</html>
-
