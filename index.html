@@ -50,6 +50,22 @@ const logoABC=new Image();logoABC.src='logo-abc.png.jpeg';logoABC.onload=gambarK
 
 function berlian(x,y,s,c){ctx.save();ctx.translate(x,y);ctx.rotate(Math.PI/4);ctx.fillStyle=c;ctx.fillRect(-s/2,-s/2,s,s);ctx.restore()}
 
+function gambarLogoBinance(cx,cy){
+  // Berlian besar luar (hitam)
+  berlian(cx,cy,22,'#111319');
+  // Rongga dalam mengikuti warna emas kartu
+  berlian(cx,cy,13,'#F8D35C');
+  // Berlian inti tepat di tengah (hitam)
+  berlian(cx,cy,6.5,'#111319');
+  // Penutup celah kiri & kanan agar membentuk chevron atas & bawah khas Binance
+  ctx.fillStyle='#F8D35C';
+  ctx.fillRect(cx-18,cy-3.5,9,7);
+  ctx.fillRect(cx+9,cy-3.5,9,7);
+  // Dua berlian kecil di sisi kiri & kanan
+  berlian(cx-15.5,cy,5.5,'#111319');
+  berlian(cx+15.5,cy,5.5,'#111319');
+}
+
 function gambarKartu(){
   const w=canvas.width,h=canvas.height,grad=ctx.createLinearGradient(0,0,w,h);
   grad.addColorStop(0,'#FCE07B');grad.addColorStop(0.45,'#F3BA2F');grad.addColorStop(1,'#D69412');
@@ -59,9 +75,9 @@ function gambarKartu(){
   ctx.strokeStyle='rgba(17,19,25,0.25)';ctx.lineWidth=3;ctx.strokeRect(28,28,w-56,h-56);
   ctx.textAlign='center';
 
-  const bx=215,by=88;
-  berlian(bx,by,18,'#111319');berlian(bx-16,by,7,'#111319');berlian(bx+16,by,7,'#111319');berlian(bx,by,6,'#F3BA2F');
-  ctx.fillStyle='#111319';ctx.font='800 24px sans-serif';ctx.fillText('BINANCE ACADEMY',w/2+18,96);
+  // Ikon Logo Binance Presisi + Teks
+  gambarLogoBinance(212,88);
+  ctx.fillStyle='#111319';ctx.font='800 24px sans-serif';ctx.fillText('BINANCE ACADEMY',w/2+20,96);
 
   ctx.strokeStyle='#111319';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(w/2-22,126);ctx.lineTo(w/2+22,126);ctx.stroke();
 
