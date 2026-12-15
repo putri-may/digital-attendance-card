@@ -39,7 +39,7 @@
       margin-top: 0;
       font-size: 20px;
     }
-    .form-group { margin-bottom: 18px; }
+    .form-group { margin-bottom: 16px; }
     .form-group label {
       display: block;
       font-size: 13px;
@@ -56,6 +56,30 @@
       color: #ffffff;
       font-size: 14px;
     }
+    .slider-controls {
+      background-color: #111319;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #2e3340;
+      margin-bottom: 16px;
+      display: none; /* Muncul otomatis setelah pilih foto */
+    }
+    .slider-row {
+      margin-bottom: 8px;
+    }
+    .slider-row:last-child { margin-bottom: 0; }
+    .slider-row label {
+      font-size: 12px;
+      color: #f3ba2f;
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: #f3ba2f;
+      cursor: pointer;
+    }
     .btn-download {
       width: 100%;
       padding: 14px;
@@ -66,7 +90,7 @@
       border-radius: 6px;
       cursor: pointer;
       font-size: 14px;
-      margin-top: 10px;
+      margin-top: 6px;
       transition: background 0.2s;
     }
     .btn-download:hover { background-color: #dca31e; }
@@ -95,6 +119,23 @@
       <label>1. Unggah Foto Profil</label>
       <input type="file" id="inputFoto" accept="image/*">
     </div>
+
+    <!-- Kontrol Geser & Zoom Foto -->
+    <div class="slider-controls" id="kontrolFoto">
+      <div class="slider-row">
+        <label><span>Geser Atas / Bawah</span></label>
+        <input type="range" id="posY" min="-200" max="200" value="40">
+      </div>
+      <div class="slider-row">
+        <label><span>Geser Kiri / Kanan</span></label>
+        <input type="range" id="posX" min="-200" max="200" value="0">
+      </div>
+      <div class="slider-row">
+        <label><span>Zoom Foto</span></label>
+        <input type="range" id="zoomFoto" min="0.5" max="2.5" step="0.05" value="1">
+      </div>
+    </div>
+
     <div class="form-group">
       <label>2. Nama Lengkap / Panggilan</label>
       <input type="text" id="inputNama" placeholder="Contoh: Budi Santoso">
@@ -118,6 +159,11 @@
   const inputNama = document.getElementById('inputNama');
   const inputPeran = document.getElementById('inputPeran');
   const btnUnduh = document.getElementById('btnUnduh');
+
+  const kontrolFoto = document.getElementById('kontrolFoto');
+  const posY = document.getElementById('posY');
+  const posX = document.getElementById('posX');
+  const zoomFoto = document.getElementById('zoomFoto');
 
   let userImg = null;
 
@@ -173,21 +219,25 @@
 
     if (userImg) {
       const aspect = userImg.width / userImg.height;
-      let drawW = radius * 2;
-      let drawH = radius * 2;
-      let offsetX = centerX - drawW / 2;
-      let offsetY = centerY - drawH / 2;
+      const scale = parseFloat(zoomFoto.value);
+      const geserX = parseFloat(posX.value);
+      const geserY = parseFloat(posY.value);
+
+      let baseW = radius * 2;
+      let baseH = radius * 2;
 
       if (aspect > 1) {
-        // Foto mendatar (landscape)
-        drawW = drawH * aspect;
-        offsetX = centerX - drawW / 2;
+        baseW = baseH * aspect;
       } else {
-        // Foto tegak (portrait) - fokus ke bagian atas (kepala) agar tidak terpotong
-        drawH = drawW / aspect;
-        offsetY = (centerY - radius) - (drawH - radius * 2) * 0.15;
+        baseH = baseW / aspect;
       }
-      ctx.drawImage(userImg, offsetX, offsetY, drawW, drawH);
+
+      const drawW = baseW * scale;
+      const drawH = baseH * scale;
+      const drawX = (centerX - drawW / 2) + geserX;
+      const drawY = (centerY - drawH / 2) + geserY;
+
+      ctx.drawImage(userImg, drawX, drawY, drawW, drawH);
     } else {
       ctx.fillStyle = '#888888';
       ctx.font = '24px sans-serif';
@@ -241,14 +291,14 @@
     ctx.fillText('ACEH BLOCKCHAIN COMMUNITY', w / 2, 1020);
   }
 
-  // Jalankan pertama kali saat halaman dibuka
   gambarKartu();
 
-  // Update otomatis saat mengetik
   inputNama.addEventListener('input', gambarKartu);
   inputPeran.addEventListener('input', gambarKartu);
+  posY.addEventListener('input', gambarKartu);
+  posX.addEventListener('input', gambarKartu);
+  zoomFoto.addEventListener('input', gambarKartu);
 
-  // Update otomatis saat pilih foto
   inputFoto.addEventListener('change', function(e) {
     const file = e.target.files[0];
     if (file) {
@@ -257,6 +307,10 @@
         const img = new Image();
         img.onload = function() {
           userImg = img;
+          kontrolFoto.style.display = 'block'; // Tampilkan penggeser foto
+          posY.value = 40; // Otomatis geser sedikit ke bawah agar kepala aman
+          posX.value = 0;
+          zoomFoto.value = 1;
           gambarKartu();
         };
         img.src = event.target.result;
@@ -265,7 +319,6 @@
     }
   });
 
-  // Tombol Unduh
   btnUnduh.addEventListener('click', function() {
     const link = document.createElement('a');
     const namaFile = (inputNama.value.trim() || 'Peserta').replace(/\s+/g, '-');
