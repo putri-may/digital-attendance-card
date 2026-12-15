@@ -29,173 +29,83 @@ canvas:active{cursor:grabbing}
 <div class="container">
   <div class="form-box">
     <h2>Buat Kartu Absensi Anda</h2>
-    <div class="form-group">
-      <label>1. Unggah Foto Profil</label>
-      <input type="file" id="inputFoto" accept="image/*">
-    </div>
+    <div class="form-group"><label>1. Unggah Foto Profil</label><input type="file" id="inputFoto" accept="image/*"></div>
     <div class="slider-controls">
       <span class="hint-text">Tarik foto di kartu atau geser garis di bawah ini:</span>
       <div class="slider-row"><label>Posisi Atas / Bawah</label><input type="range" id="posY" min="-600" max="600" value="40"></div>
       <div class="slider-row"><label>Posisi Kiri / Kanan</label><input type="range" id="posX" min="-600" max="600" value="0"></div>
       <div class="slider-row"><label>Zoom Foto</label><input type="range" id="zoomFoto" min="0.3" max="3" step="0.05" value="1"></div>
     </div>
-    <div class="form-group">
-      <label>2. Nama Lengkap / Panggilan</label>
-      <input type="text" id="inputNama" placeholder="Contoh: Budi Santoso">
-    </div>
-    <div class="form-group">
-      <label>3. Peran (Role)</label>
-      <input type="text" id="inputPeran" placeholder="Contoh: Member / Speaker">
-    </div>
+    <div class="form-group"><label>2. Nama Lengkap / Panggilan</label><input type="text" id="inputNama" placeholder="Contoh: Budi Santoso"></div>
+    <div class="form-group"><label>3. Peran (Role)</label><input type="text" id="inputPeran" placeholder="Contoh: Member / Speaker"></div>
     <button class="btn-download" id="btnUnduh">UNDUH KARTU ABSENSI</button>
   </div>
-  <div class="preview-box">
-    <canvas id="kartuCanvas" width="720" height="1140"></canvas>
-  </div>
+  <div class="preview-box"><canvas id="kartuCanvas" width="720" height="1160"></canvas></div>
 </div>
-
 <script>
-const canvas=document.getElementById('kartuCanvas'),ctx=canvas.getContext('2d');
-const inputFoto=document.getElementById('inputFoto'),inputNama=document.getElementById('inputNama'),inputPeran=document.getElementById('inputPeran'),btnUnduh=document.getElementById('btnUnduh');
-const posY=document.getElementById('posY'),posX=document.getElementById('posX'),zoomFoto=document.getElementById('zoomFoto');
-
+const canvas=document.getElementById('kartuCanvas'),ctx=canvas.getContext('2d'),inputFoto=document.getElementById('inputFoto'),inputNama=document.getElementById('inputNama'),inputPeran=document.getElementById('inputPeran'),btnUnduh=document.getElementById('btnUnduh'),posY=document.getElementById('posY'),posX=document.getElementById('posX'),zoomFoto=document.getElementById('zoomFoto');
 let userImg=null,isDragging=false,startX=0,startY=0;
 
-function gambarBerlian(x, y, size, color) {
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.rotate(Math.PI / 4);
-  ctx.fillStyle = color;
-  ctx.fillRect(-size / 2, -size / 2, size, size);
-  ctx.restore();
-}
+const logoBinance=new Image();logoBinance.src='logo-binance.jpeg';logoBinance.onload=gambarKartu;
+const logoABC=new Image();logoABC.src='logo-abc.jpeg';logoABC.onload=gambarKartu;
+
+function berlian(x,y,s,c){ctx.save();ctx.translate(x,y);ctx.rotate(Math.PI/4);ctx.fillStyle=c;ctx.fillRect(-s/2,-s/2,s,s);ctx.restore()}
 
 function gambarKartu(){
-  const w=canvas.width,h=canvas.height;
+  const w=canvas.width,h=canvas.height,grad=ctx.createLinearGradient(0,0,w,h);
+  grad.addColorStop(0,'#FCE07B');grad.addColorStop(0.45,'#F3BA2F');grad.addColorStop(1,'#D69412');
+  ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);
 
-  // 1. Latar Gradasi Emas Mewah (Luxury Gold)
-  const grad = ctx.createLinearGradient(0, 0, w, h);
-  grad.addColorStop(0, '#FCE07B');
-  grad.addColorStop(0.45, '#F3BA2F');
-  grad.addColorStop(1, '#D69412');
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, w, h);
+  berlian(640,210,140,'rgba(0,0,0,0.06)');berlian(75,760,190,'rgba(0,0,0,0.06)');berlian(650,950,110,'rgba(255,255,255,0.18)');
+  ctx.strokeStyle='rgba(17,19,25,0.25)';ctx.lineWidth=3;ctx.strokeRect(28,28,w-56,h-56);
+  ctx.textAlign='center';
 
-  // Ornamen Berlian Halus di Latar Belakang
-  gambarBerlian(640, 210, 140, 'rgba(0,0,0,0.06)');
-  gambarBerlian(75, 760, 190, 'rgba(0,0,0,0.06)');
-  gambarBerlian(650, 950, 110, 'rgba(255,255,255,0.18)');
+  if(logoBinance.complete&&logoBinance.naturalWidth>0){
+    const bW=340,bH=bW*(logoBinance.naturalHeight/logoBinance.naturalWidth),bX=(w-bW)/2,bY=55;
+    ctx.save();ctx.beginPath();ctx.roundRect(bX,bY,bW,bH,10);ctx.clip();ctx.drawImage(logoBinance,bX,bY,bW,bH);ctx.restore();
+    ctx.beginPath();ctx.roundRect(bX,bY,bW,bH,10);ctx.strokeStyle='#111319';ctx.lineWidth=2;ctx.stroke();
+  }else{
+    ctx.fillStyle='#111319';ctx.font='800 24px sans-serif';ctx.fillText('BINANCE ACADEMY',w/2,100);
+  }
 
-  // Bingkai Dalam Elegan (Hitam Tipis)
-  ctx.strokeStyle = 'rgba(17, 19, 25, 0.25)';
-  ctx.lineWidth = 3;
-  ctx.strokeRect(28, 28, w - 56, h - 56);
+  ctx.fillStyle='#111319';ctx.font='900 44px sans-serif';
+  ctx.fillText('THE WEB3 YEAR',w/2,200);ctx.fillText('END GATHERING',w/2,252);
+  ctx.fillStyle='#2B2618';ctx.font='600 21px sans-serif';ctx.fillText('One last meetup before 2027',w/2,290);
 
-  ctx.textAlign = 'center';
-
-  // 2. Header Binance Academy (Ikon Berlian + Teks)
-  const bx = 215, by = 92;
-  gambarBerlian(bx, by, 18, '#111319');
-  gambarBerlian(bx - 16, by, 7, '#111319');
-  gambarBerlian(bx + 16, by, 7, '#111319');
-  gambarBerlian(bx, by, 6, '#F3BA2F');
-
-  ctx.fillStyle = '#111319';
-  ctx.font = '800 24px sans-serif';
-  ctx.fillText('BINANCE ACADEMY', w / 2 + 18, 100);
-
-  // Garis pemisah elegan
-  ctx.strokeStyle = '#111319';
-  ctx.lineWidth = 3;
-  ctx.beginPath(); ctx.moveTo(w/2 - 22, 128); ctx.lineTo(w/2 + 22, 128); ctx.stroke();
-
-  // 3. Judul Acara
-  ctx.fillStyle = '#111319';
-  ctx.font = '900 44px sans-serif';
-  ctx.fillText('THE WEB3 YEAR', w/2, 185);
-  ctx.fillText('END GATHERING', w/2, 238);
-
-  ctx.fillStyle = '#2B2618';
-  ctx.font = '600 21px sans-serif';
-  ctx.fillText('One last meetup before 2027', w/2, 278);
-
-  // 4. Lingkaran Foto Peserta
-  const cx=w/2, cy=455, r=140;
-  ctx.save();
-  ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2); ctx.closePath();
-  ctx.fillStyle = '#1A1D26'; ctx.fill(); ctx.clip();
-
+  const cx=w/2,cy=465,r=140;
+  ctx.save();ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.closePath();ctx.fillStyle='#1A1D26';ctx.fill();ctx.clip();
   if(userImg){
-    const asp=userImg.width/userImg.height, sc=parseFloat(zoomFoto.value), gx=parseFloat(posX.value), gy=parseFloat(posY.value);
-    let bw=r*2, bh=r*2; if(asp>1) bw=bh*asp; else bh=bw/asp;
-    const dw=bw*sc, dh=bh*sc;
-    ctx.drawImage(userImg, (cx-dw/2)+gx, (cy-dh/2)+gy, dw, dh);
-  } else {
-    // Ikon siluet emas jika foto belum diunggah
-    ctx.fillStyle = '#F3BA2F';
-    ctx.beginPath(); ctx.arc(cx, cy - 25, 42, 0, Math.PI*2); ctx.fill();
-    ctx.beginPath(); ctx.arc(cx, cy + 95, 78, Math.PI, 0); ctx.fill();
+    const asp=userImg.width/userImg.height,sc=parseFloat(zoomFoto.value),gx=parseFloat(posX.value),gy=parseFloat(posY.value);
+    let bw=r*2,bh=r*2;if(asp>1)bw=bh*asp;else bh=bw/asp;
+    const dw=bw*sc,dh=bh*sc;
+    ctx.drawImage(userImg,(cx-dw/2)+gx,(cy-dh/2)+gy,dw,dh);
+  }else{
+    ctx.fillStyle='#F3BA2F';ctx.beginPath();ctx.arc(cx,cy-25,42,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(cx,cy+95,78,Math.PI,0);ctx.fill();
   }
   ctx.restore();
 
-  // Ring Bingkai Hitam & Putus-putus (Sesuai Panduan Foto ke-2)
-  ctx.beginPath(); ctx.arc(cx, cy, r + 5, 0, Math.PI*2);
-  ctx.strokeStyle = '#111319'; ctx.lineWidth = 7; ctx.stroke();
+  ctx.beginPath();ctx.arc(cx,cy,r+5,0,Math.PI*2);ctx.strokeStyle='#111319';ctx.lineWidth=7;ctx.stroke();
+  ctx.save();ctx.setLineDash([10,8]);ctx.beginPath();ctx.arc(cx,cy,r+20,0,Math.PI*2);ctx.strokeStyle='#111319';ctx.lineWidth=3.5;ctx.stroke();ctx.restore();
 
-  ctx.save(); ctx.setLineDash([10, 8]);
-  ctx.beginPath(); ctx.arc(cx, cy, r + 20, 0, Math.PI*2);
-  ctx.strokeStyle = '#111319'; ctx.lineWidth = 3.5; ctx.stroke();
-  ctx.restore();
+  ctx.fillStyle='#111319';ctx.font='900 42px sans-serif';ctx.fillText(inputNama.value.trim()||'Your name',w/2,678);
+  ctx.fillStyle='#1E2028';ctx.font='700 24px sans-serif';ctx.fillText(inputPeran.value.trim()||'Your role',w/2,718);
+  ctx.fillStyle='#2B2618';ctx.font='600 20px sans-serif';ctx.fillText('will be attending at Coffee Chat Aceh',w/2,752);
 
-  // 5. Nama, Role, dan Teks Revisi: "will be attending at Coffee Chat Aceh"
-  ctx.fillStyle = '#111319';
-  ctx.font = '900 42px sans-serif';
-  ctx.fillText((inputNama.value.trim() || 'Your name'), w/2, 668);
+  ctx.fillStyle='#3D351E';ctx.font='800 15px sans-serif';ctx.fillText('D A T E',w/2,812);
+  ctx.fillStyle='#111319';ctx.font='800 23px sans-serif';ctx.fillText('20 December 2026',w/2,842);
+  ctx.fillStyle='#3D351E';ctx.font='800 15px sans-serif';ctx.fillText('V E N U E',w/2,894);
+  ctx.fillStyle='#111319';ctx.font='800 23px sans-serif';ctx.fillText('Paopia Coffee, Pango',w/2,924);
 
-  ctx.fillStyle = '#1E2028';
-  ctx.font = '700 24px sans-serif';
-  ctx.fillText(inputPeran.value.trim() || 'Your role', w/2, 708);
+  ctx.fillStyle='#3D351E';ctx.font='800 15px sans-serif';ctx.fillText('C O M M U N I T Y   P A R T N E R',w/2,978);
 
-  ctx.fillStyle = '#2B2618';
-  ctx.font = '600 20px sans-serif';
-  ctx.fillText('will be attending at Coffee Chat Aceh', w/2, 742);
-
-  // 6. Tanggal & Lokasi
-  ctx.fillStyle = '#3D351E';
-  ctx.font = '800 15px sans-serif';
-  ctx.fillText('D A T E', w/2, 802);
-  ctx.fillStyle = '#111319';
-  ctx.font = '800 23px sans-serif';
-  ctx.fillText('20 December 2026', w/2, 832);
-
-  ctx.fillStyle = '#3D351E';
-  ctx.font = '800 15px sans-serif';
-  ctx.fillText('V E N U E', w/2, 886);
-  ctx.fillStyle = '#111319';
-  ctx.font = '800 23px sans-serif';
-  ctx.fillText('Paopia Coffee, Pango', w/2, 916);
-
-  // 7. Community Partner & Lencana Aceh Blockchain Community
-  ctx.fillStyle = '#3D351E';
-  ctx.font = '800 15px sans-serif';
-  ctx.fillText('C O M M U N I T Y   P A R T N E R', w/2, 972);
-
-  // Kotak Lencana Hitam-Emas Mewah untuk Aceh Blockchain Community
-  const badgeW = 420, badgeH = 54, badgeX = (w - badgeW)/2, badgeY = 990;
-  ctx.fillStyle = '#111319';
-  ctx.beginPath();
-  ctx.roundRect(badgeX, badgeY, badgeW, badgeH, 10);
-  ctx.fill();
-
-  ctx.strokeStyle = '#FCE07B';
-  ctx.lineWidth = 2;
-  ctx.stroke();
-
-  ctx.fillStyle = '#F3BA2F';
-  ctx.font = '800 19px sans-serif';
-  ctx.fillText('ACEH BLOCKCHAIN COMMUNITY', w/2, badgeY + 34);
+  if(logoABC.complete&&logoABC.naturalWidth>0){
+    const aW=290,aH=aW*(logoABC.naturalHeight/logoABC.naturalWidth),aX=(w-aW)/2,aY=994;
+    ctx.save();ctx.beginPath();ctx.roundRect(aX,aY,aW,aH,12);ctx.clip();ctx.drawImage(logoABC,aX,aY,aW,aH);ctx.restore();
+    ctx.beginPath();ctx.roundRect(aX,aY,aW,aH,12);ctx.strokeStyle='#111319';ctx.lineWidth=2.5;ctx.stroke();
+  }else{
+    ctx.fillStyle='#111319';ctx.font='800 20px sans-serif';ctx.fillText('ACEH BLOCKCHAIN COMMUNITY',w/2,1025);
+  }
 }
-
 gambarKartu();
 
 [inputNama,inputPeran,posY,posX,zoomFoto].forEach(el=>el.addEventListener('input',gambarKartu));
@@ -217,11 +127,7 @@ canvas.addEventListener('touchend',()=>isDragging=false);
 inputFoto.addEventListener('change',e=>{
   const f=e.target.files[0];if(!f)return;
   const r=new FileReader();
-  r.onload=ev=>{
-    const img=new Image();
-    img.onload=()=>{userImg=img;posY.value=40;posX.value=0;zoomFoto.value=1;gambarKartu()};
-    img.src=ev.target.result;
-  };
+  r.onload=ev=>{const img=new Image();img.onload=()=>{userImg=img;posY.value=40;posX.value=0;zoomFoto.value=1;gambarKartu()};img.src=ev.target.result};
   r.readAsDataURL(f);
 });
 
