@@ -62,28 +62,25 @@ const posY=document.getElementById('posY'),posX=document.getElementById('posX'),
 let userImg=null,isDragging=false,startX=0,startY=0;
 
 const logoBinance = new Image();
-logoBinance.src = 'logo-binance.png';
+logoBinance.src = 'logo binance.jpeg';
 logoBinance.onload = gambarKartu;
 
 const logoABC = new Image();
-logoABC.src = 'logo-abc.png';
+logoABC.src = 'logo aceh block chain.jpeg';
 logoABC.onload = gambarKartu;
 
 function gambarKartu(){
   const w=canvas.width,h=canvas.height;
 
-  // Latar belakang hitam pekat agar menyatu dengan latar logo
   ctx.fillStyle='#000000';
   ctx.fillRect(0,0,w,h);
 
-  // Bingkai Emas Kartu
   ctx.strokeStyle='#f3ba2f';
   ctx.lineWidth=4;
   ctx.strokeRect(32,32,w-64,h-64);
 
   ctx.textAlign='center';
 
-  // 1. Logo Binance Academy di Atas
   if(logoBinance.complete && logoBinance.naturalWidth > 0){
     const bW = 310;
     const bH = bW * (logoBinance.naturalHeight / logoBinance.naturalWidth);
@@ -92,12 +89,10 @@ function gambarKartu(){
     ctx.fillStyle='#f3ba2f';ctx.font='bold 24px sans-serif';ctx.fillText('BINANCE ACADEMY',w/2,100);
   }
 
-  // Garis pemisah tipis di bawah logo Binance
   ctx.strokeStyle='#444';
   ctx.lineWidth=2;
   ctx.beginPath();ctx.moveTo(w/2 - 25, 148);ctx.lineTo(w/2 + 25, 148);ctx.stroke();
 
-  // 2. Judul Acara
   ctx.fillStyle='#ffffff';ctx.font='800 42px sans-serif';
   ctx.fillText('THE WEB3 YEAR',w/2,198);
   ctx.fillText('END GATHERING',w/2,248);
@@ -105,7 +100,6 @@ function gambarKartu(){
   ctx.fillStyle='#a0a5b1';ctx.font='21px sans-serif';
   ctx.fillText('One last meetup before 2027',w/2,288);
 
-  // 3. Lingkaran Foto Peserta
   const cx=w/2,cy=465,r=140;
   ctx.save();ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.closePath();
   ctx.fillStyle='#16181f';ctx.fill();ctx.clip();
@@ -120,13 +114,11 @@ function gambarKartu(){
   }
   ctx.restore();
 
-  // Ring Emas Ganda (Sesuai Contoh)
   ctx.beginPath();ctx.arc(cx,cy,r+4,0,Math.PI*2);ctx.strokeStyle='#f3ba2f';ctx.lineWidth=6;ctx.stroke();
   ctx.save();ctx.setLineDash([10, 8]);
   ctx.beginPath();ctx.arc(cx,cy,r+18,0,Math.PI*2);ctx.strokeStyle='#f3ba2f';ctx.lineWidth=3;ctx.stroke();
   ctx.restore();
 
-  // 4. Nama, Role, dan Teks "will be attending Coffee Chat Aceh"
   ctx.fillStyle='#ffffff';ctx.font='bold 40px sans-serif';
   ctx.fillText((inputNama.value.trim()||'Your name'),w/2,675);
 
@@ -136,7 +128,6 @@ function gambarKartu(){
   ctx.fillStyle='#cccccc';ctx.font='20px sans-serif';
   ctx.fillText('will be attending Coffee Chat Aceh',w/2,748);
 
-  // 5. Tanggal & Lokasi
   ctx.fillStyle='#888888';ctx.font='bold 15px sans-serif';
   ctx.fillText('D A T E',w/2,808);
   ctx.fillStyle='#ffffff';ctx.font='bold 23px sans-serif';
@@ -147,7 +138,6 @@ function gambarKartu(){
   ctx.fillStyle='#ffffff';ctx.font='bold 23px sans-serif';
   ctx.fillText('Paopia Coffee, Pango',w/2,922);
 
-  // 6. Community Partner & Logo Aceh Blockchain Community
   ctx.fillStyle='#f3ba2f';ctx.font='bold 15px sans-serif';
   ctx.fillText('C O M M U N I T Y   P A R T N E R',w/2,975);
 
