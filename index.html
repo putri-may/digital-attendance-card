@@ -4,24 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Digital Attendance Card - Coffee Chat Aceh</title>
-<link rel="preconnect" href="https://googleapis.com">
-<link rel="preconnect" href="https://gstatic.com" crossorigin>
-<link href="https://googleapis.com" rel="stylesheet">
 <style>
-*{box-sizing:border-box;font-family:'Plus Jakarta Sans','Segoe UI',sans-serif}
+*{box-sizing:border-box;font-family:'Segoe UI',sans-serif}
 body{background:#0b0c10;color:#fff;display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0;padding:20px}
 .container{display:flex;flex-wrap:wrap;gap:30px;max-width:920px;width:100%;justify-content:center;align-items:flex-start}
 .form-box{background:#16181f;padding:28px;border-radius:12px;width:100%;max-width:380px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
-.form-box h2{color:#f3ba2f;text-align:center;margin-top:0;font-size:20px;font-family:'Montserrat',sans-serif;font-weight:800}
+.form-box h2{color:#f3ba2f;text-align:center;margin-top:0;font-size:20px}
 .form-group{margin-bottom:15px}
-.form-group label{display:block;font-size:13px;color:#ccc;margin-bottom:6px;font-weight:600}
+.form-group label{display:block;font-size:13px;color:#ccc;margin-bottom:6px}
 .form-group input[type="text"],.form-group input[type="file"]{width:100%;padding:10px 12px;background:#0b0c10;border:1px solid #2e3340;border-radius:6px;color:#fff;font-size:14px}
 .slider-controls{background:#0b0c10;padding:12px;border-radius:8px;border:1px solid #2e3340;margin-bottom:15px}
 .hint-text{font-size:11px;color:#a0a5b1;margin-bottom:8px;display:block}
 .slider-row{margin-bottom:8px}.slider-row:last-child{margin-bottom:0}
 .slider-row label{font-size:12px;color:#f3ba2f;display:block;margin-bottom:3px}
 input[type="range"]{width:100%;accent-color:#f3ba2f;cursor:pointer}
-.btn-download{width:100%;padding:14px;background:linear-gradient(135deg,#f8d058,#e0a11b);color:#111319;font-family:'Montserrat',sans-serif;font-weight:800;border:none;border-radius:6px;cursor:pointer;font-size:14px;margin-top:6px;box-shadow:0 4px 15px rgba(243,186,47,.3)}
+.btn-download{width:100%;padding:14px;background:linear-gradient(135deg,#f8d058,#e0a11b);color:#111319;font-weight:800;border:none;border-radius:6px;cursor:pointer;font-size:14px;margin-top:6px;box-shadow:0 4px 15px rgba(243,186,47,.3)}
 .btn-download:hover{filter:brightness(1.08)}
 .preview-box{background:#16181f;padding:12px;border-radius:22px;box-shadow:0 12px 35px rgba(0,0,0,.7);display:flex;justify-content:center}
 canvas{width:340px;height:auto;border-radius:18px;display:block;cursor:grab;touch-action:none}
@@ -80,19 +77,19 @@ function gambarKartu(){
 
   ctx.textAlign='center';
 
-  // 2. Header Binance Academy Hitam Bersih
-  const bx=212,by=92;
+  // 2. Header Binance Academy Hitam Bersih (Tanpa Kotak)
+  const bx=220,by=92;
   berlian(bx,by,20,'#111319');berlian(bx-18,by,7,'#111319');berlian(bx+18,by,7,'#111319');berlian(bx,by,7,'#FCD535');
-  ctx.fillStyle='#111319';ctx.font='800 22px "Montserrat",sans-serif';ctx.fillText('BINANCE ACADEMY',w/2+18,100);
+  ctx.fillStyle='#111319';ctx.font='800 24px sans-serif';ctx.fillText('BINANCE ACADEMY',w/2+18,100);
 
   ctx.strokeStyle='#111319';ctx.lineWidth=3.5;ctx.beginPath();ctx.moveTo(w/2-20,132);ctx.lineTo(w/2+20,132);ctx.stroke();
 
-  // 3. Judul Acara (Montserrat Extra Bold / Black Persis Contoh)
-  ctx.fillStyle='#111319';ctx.font='900 46px "Montserrat",sans-serif';
-  ctx.fillText('THE WEB3 YEAR',w/2,194);
-  ctx.fillText('END GATHERING',w/2,248);
-  ctx.fillStyle='#1E1B12';ctx.font='700 20px "Plus Jakarta Sans",sans-serif';
-  ctx.fillText('One last meetup before 2027',w/2,290);
+  // 3. Judul Acara
+  ctx.fillStyle='#111319';ctx.font='900 46px sans-serif';
+  ctx.fillText('THE WEB3 YEAR',w/2,192);
+  ctx.fillText('END GATHERING',w/2,246);
+  ctx.fillStyle='#1E1B12';ctx.font='700 21px sans-serif';
+  ctx.fillText('One last meetup before 2027',w/2,288);
 
   // 4. Lingkaran Foto Peserta
   const cx=w/2,cy=480,r=148;
@@ -111,20 +108,20 @@ function gambarKartu(){
   ctx.beginPath();ctx.arc(cx,cy,r+6,0,Math.PI*2);ctx.strokeStyle='#111319';ctx.lineWidth=8;ctx.stroke();
   ctx.save();ctx.setLineDash([12,10]);ctx.beginPath();ctx.arc(cx,cy,r+24,0,Math.PI*2);ctx.strokeStyle='#111319';ctx.lineWidth=4;ctx.stroke();ctx.restore();
 
-  // 5. Nama (Montserrat 900), Role (Plus Jakarta Sans 700), & Teks Kehadiran
-  ctx.fillStyle='#111319';ctx.font='900 45px "Montserrat",sans-serif';ctx.fillText(inputNama.value.trim()||'Your name',w/2,712);
-  ctx.fillStyle='#111319';ctx.font='700 24px "Plus Jakarta Sans",sans-serif';ctx.fillText(inputPeran.value.trim()||'Your role',w/2,754);
-  ctx.fillStyle='#2B2618';ctx.font='600 19px "Plus Jakarta Sans",sans-serif';ctx.fillText('will be attending at Coffee Chat Aceh',w/2,788);
+  // 5. Nama, Role, dan "will be attending at Coffee Chat Aceh"
+  ctx.fillStyle='#111319';ctx.font='900 46px sans-serif';ctx.fillText(inputNama.value.trim()||'Your name',w/2,712);
+  ctx.fillStyle='#111319';ctx.font='700 24px sans-serif';ctx.fillText(inputPeran.value.trim()||'Your role',w/2,754);
+  ctx.fillStyle='#2B2618';ctx.font='600 20px sans-serif';ctx.fillText('will be attending at Coffee Chat Aceh',w/2,788);
 
   // 6. Date & Venue
-  ctx.fillStyle='#2B2618';ctx.font='800 13px "Montserrat",sans-serif';ctx.fillText('DATE',w/2,845);
-  ctx.fillStyle='#111319';ctx.font='800 22px "Plus Jakarta Sans",sans-serif';ctx.fillText('20 December 2026',w/2,874);
+  ctx.fillStyle='#2B2618';ctx.font='800 14px sans-serif';ctx.fillText('DATE',w/2,845);
+  ctx.fillStyle='#111319';ctx.font='800 23px sans-serif';ctx.fillText('20 December 2026',w/2,874);
 
-  ctx.fillStyle='#2B2618';ctx.font='800 13px "Montserrat",sans-serif';ctx.fillText('VENUE',w/2,922);
-  ctx.fillStyle='#111319';ctx.font='800 22px "Plus Jakarta Sans",sans-serif';ctx.fillText('Paopia Coffee, Pango',w/2,951);
+  ctx.fillStyle='#2B2618';ctx.font='800 14px sans-serif';ctx.fillText('VENUE',w/2,922);
+  ctx.fillStyle='#111319';ctx.font='800 23px sans-serif';ctx.fillText('Paopia Coffee, Pango',w/2,951);
 
   // 7. Community Partner & Logo ABC Kotak Hitam Ukuran Ringkas (165px)
-  ctx.fillStyle='#111319';ctx.font='800 13px "Montserrat",sans-serif';ctx.fillText('COMMUNITY PARTNER',w/2,1004);
+  ctx.fillStyle='#111319';ctx.font='800 14px sans-serif';ctx.fillText('COMMUNITY PARTNER',w/2,1004);
 
   if(logoABC.complete&&logoABC.naturalWidth>0){
     const aW=165,aH=aW*(logoABC.naturalHeight/logoABC.naturalWidth),aX=(w-aW)/2,aY=1020;
@@ -135,12 +132,10 @@ function gambarKartu(){
     ctx.beginPath();ctx.roundRect(aX,aY,aW,aH,10);
     ctx.strokeStyle='#111319';ctx.lineWidth=2;ctx.stroke();
   }else{
-    ctx.fillStyle='#111319';ctx.font='800 19px "Montserrat",sans-serif';ctx.fillText('ACEH BLOCKCHAIN COMMUNITY',w/2,1045);
+    ctx.fillStyle='#111319';ctx.font='800 20px sans-serif';ctx.fillText('ACEH BLOCKCHAIN COMMUNITY',w/2,1045);
   }
 }
-
 gambarKartu();
-if(document.fonts){document.fonts.ready.then(gambarKartu);}
 
 [inputNama,inputPeran,posY,posX,zoomFoto].forEach(el=>el.addEventListener('input',gambarKartu));
 
