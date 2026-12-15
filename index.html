@@ -1,123 +1,31 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Digital Attendance Card - The Web3 Year End Gathering</title>
-  <style>
-    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-    body {
-      background-color: #111319;
-      color: #ffffff;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      margin: 0;
-      padding: 20px;
-    }
-    .container {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 30px;
-      max-width: 900px;
-      width: 100%;
-      justify-content: center;
-      align-items: flex-start;
-    }
-    .form-box {
-      background-color: #191c24;
-      padding: 30px;
-      border-radius: 12px;
-      width: 100%;
-      max-width: 380px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
-    }
-    .form-box h2 {
-      color: #f3ba2f;
-      text-align: center;
-      margin-top: 0;
-      font-size: 20px;
-    }
-    .form-group { margin-bottom: 16px; }
-    .form-group label {
-      display: block;
-      font-size: 13px;
-      color: #cccccc;
-      margin-bottom: 6px;
-    }
-    .form-group input[type="text"],
-    .form-group input[type="file"] {
-      width: 100%;
-      padding: 10px 12px;
-      background-color: #111319;
-      border: 1px solid #2e3340;
-      border-radius: 6px;
-      color: #ffffff;
-      font-size: 14px;
-    }
-    .slider-controls {
-      background-color: #111319;
-      padding: 12px;
-      border-radius: 8px;
-      border: 1px solid #2e3340;
-      margin-bottom: 16px;
-    }
-    .hint-text {
-      font-size: 11px;
-      color: #a0a5b1;
-      margin-bottom: 10px;
-      display: block;
-    }
-    .slider-row { margin-bottom: 8px; }
-    .slider-row:last-child { margin-bottom: 0; }
-    .slider-row label {
-      font-size: 12px;
-      color: #f3ba2f;
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 4px;
-    }
-    input[type="range"] {
-      width: 100%;
-      accent-color: #f3ba2f;
-      cursor: pointer;
-    }
-    .btn-download {
-      width: 100%;
-      padding: 14px;
-      background-color: #f3ba2f;
-      color: #111319;
-      font-weight: bold;
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 14px;
-      margin-top: 6px;
-      transition: background 0.2s;
-    }
-    .btn-download:hover { background-color: #dca31e; }
-    .preview-box {
-      background-color: #14171f;
-      padding: 12px;
-      border-radius: 14px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
-      display: flex;
-      justify-content: center;
-    }
-    canvas {
-      width: 340px;
-      height: auto;
-      border-radius: 10px;
-      display: block;
-      cursor: grab;
-      touch-action: none;
-    }
-    canvas:active { cursor: grabbing; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Attendance Card - The Web3 Year End Gathering</title>
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#111319;color:#fff;display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0;padding:20px}
+.container{display:flex;flex-wrap:wrap;gap:30px;max-width:900px;width:100%;justify-content:center;align-items:flex-start}
+.form-box{background:#191c24;padding:28px;border-radius:12px;width:100%;max-width:380px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.form-box h2{color:#f3ba2f;text-align:center;margin-top:0;font-size:20px}
+.form-group{margin-bottom:15px}
+.form-group label{display:block;font-size:13px;color:#ccc;margin-bottom:6px}
+.form-group input[type="text"],.form-group input[type="file"]{width:100%;padding:10px 12px;background:#111319;border:1px solid #2e3340;border-radius:6px;color:#fff;font-size:14px}
+.slider-controls{background:#111319;padding:12px;border-radius:8px;border:1px solid #2e3340;margin-bottom:15px}
+.hint-text{font-size:11px;color:#a0a5b1;margin-bottom:8px;display:block}
+.slider-row{margin-bottom:8px}.slider-row:last-child{margin-bottom:0}
+.slider-row label{font-size:12px;color:#f3ba2f;display:block;margin-bottom:3px}
+input[type="range"]{width:100%;accent-color:#f3ba2f;cursor:pointer}
+.btn-download{width:100%;padding:14px;background:#f3ba2f;color:#111319;font-weight:bold;border:none;border-radius:6px;cursor:pointer;font-size:14px;margin-top:6px}
+.btn-download:hover{background:#dca31e}
+.preview-box{background:#14171f;padding:12px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.6);display:flex;justify-content:center}
+canvas{width:340px;height:auto;border-radius:10px;display:block;cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}
+</style>
 </head>
 <body>
-
 <div class="container">
   <div class="form-box">
     <h2>Buat Kartu Absensi Anda</h2>
@@ -125,23 +33,12 @@
       <label>1. Unggah Foto Profil</label>
       <input type="file" id="inputFoto" accept="image/*">
     </div>
-
     <div class="slider-controls">
-      <span class="hint-text">💡 Tips: Tarik langsung foto di kartu atau geser garis di bawah ini:</span>
-      <div class="slider-row">
-        <label><span>Posisi Atas / Bawah</span></label>
-        <input type="range" id="posY" min="-250" max="250" value="40">
-      </div>
-      <div class="slider-row">
-        <label><span>Posisi Kiri / Kanan</span></label>
-        <input type="range" id="posX" min="-250" max="250" value="0">
-      </div>
-      <div class="slider-row">
-        <label><span>Perbesar / Perkecil (Zoom)</span></label>
-        <input type="range" id="zoomFoto" min="0.5" max="2.5" step="0.05" value="1">
-      </div>
+      <span class="hint-text">Tarik foto di kartu atau geser garis di bawah ini:</span>
+      <div class="slider-row"><label>Posisi Atas / Bawah</label><input type="range" id="posY" min="-250" max="250" value="40"></div>
+      <div class="slider-row"><label>Posisi Kiri / Kanan</label><input type="range" id="posX" min="-250" max="250" value="0"></div>
+      <div class="slider-row"><label>Zoom Foto</label><input type="range" id="zoomFoto" min="0.5" max="2.5" step="0.05" value="1"></div>
     </div>
-
     <div class="form-group">
       <label>2. Nama Lengkap / Panggilan</label>
       <input type="text" id="inputNama" placeholder="Contoh: Budi Santoso">
@@ -152,196 +49,81 @@
     </div>
     <button class="btn-download" id="btnUnduh">UNDUH KARTU ABSENSI</button>
   </div>
-
   <div class="preview-box">
     <canvas id="kartuCanvas" width="720" height="1080"></canvas>
   </div>
 </div>
-
 <script>
-  const canvas = document.getElementById('kartuCanvas');
-  const ctx = canvas.getContext('2d');
-  const inputFoto = document.getElementById('inputFoto');
-  const inputNama = document.getElementById('inputNama');
-  const inputPeran = document.getElementById('inputPeran');
-  const btnUnduh = document.getElementById('btnUnduh');
+const canvas=document.getElementById('kartuCanvas'),ctx=canvas.getContext('2d'),inputFoto=document.getElementById('inputFoto'),inputNama=document.getElementById('inputNama'),inputPeran=document.getElementById('inputPeran'),btnUnduh=document.getElementById('btnUnduh'),posY=document.getElementById('posY'),posX=document.getElementById('posX'),zoomFoto=document.getElementById('zoomFoto');
+let userImg=null,isDragging=false,startX=0,startY=0;
 
-  const posY = document.getElementById('posY');
-  const posX = document.getElementById('posX');
-  const zoomFoto = document.getElementById('zoomFoto');
+function gambarKartu(){
+  const w=canvas.width,h=canvas.height,grad=ctx.createLinearGradient(0,0,0,h);
+  grad.addColorStop(0,'#181b24');grad.addColorStop(1,'#111319');
+  ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);
+  ctx.strokeStyle='#f3ba2f';ctx.lineWidth=4;ctx.strokeRect(36,36,w-72,h-72);
+  ctx.textAlign='center';
+  ctx.fillStyle='#f3ba2f';ctx.font='bold 24px sans-serif';ctx.fillText('BINANCE ACADEMY',w/2,110);
+  ctx.fillStyle='#888';ctx.font='16px sans-serif';ctx.fillText('P R E S E N T S',w/2,140);
+  ctx.fillStyle='#fff';ctx.font='800 42px sans-serif';ctx.fillText('THE WEB3 YEAR',w/2,205);ctx.fillText('END GATHERING',w/2,255);
+  ctx.fillStyle='#a0a5b1';ctx.font='22px sans-serif';ctx.fillText('One last meetup before 2027',w/2,295);
 
-  let userImg = null;
-  let isDragging = false;
-  let startX = 0, startY = 0;
-
-  function gambarKartu() {
-    const w = canvas.width;
-    const h = canvas.height;
-
-    const grad = ctx.createLinearGradient(0, 0, 0, h);
-    grad.addColorStop(0, '#181b24');
-    grad.addColorStop(1, '#111319');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, w, h);
-
-    ctx.strokeStyle = '#f3ba2f';
-    ctx.lineWidth = 4;
-    ctx.strokeRect(36, 36, w - 72, h - 72);
-
-    ctx.textAlign = 'center';
-
-    ctx.fillStyle = '#f3ba2f';
-    ctx.font = 'bold 24px sans-serif';
-    ctx.fillText('BINANCE ACADEMY', w / 2, 110);
-
-    ctx.fillStyle = '#888888';
-    ctx.font = '16px sans-serif';
-    ctx.fillText('P R E S E N T S', w / 2, 140);
-
-    ctx.fillStyle = '#ffffff';
-    ctx.font = '800 42px sans-serif';
-    ctx.fillText('THE WEB3 YEAR', w / 2, 205);
-    ctx.fillText('END GATHERING', w / 2, 255);
-
-    ctx.fillStyle = '#a0a5b1';
-    ctx.font = '22px sans-serif';
-    ctx.fillText('One last meetup before 2027', w / 2, 295);
-
-    const centerX = w / 2;
-    const centerY = 475;
-    const radius = 140;
-
-    ctx.save();
-    ctx.beginPath();
-    ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
-    ctx.closePath();
-    ctx.fillStyle = '#1c202b';
-    ctx.fill();
-    ctx.clip();
-
-    if (userImg) {
-      const aspect = userImg.width / userImg.height;
-      const scale = parseFloat(zoomFoto.value);
-      const geserX = parseFloat(posX.value);
-      const geserY = parseFloat(posY.value);
-
-      let baseW = radius * 2;
-      let baseH = radius * 2;
-
-      if (aspect > 1) {
-        baseW = baseH * aspect;
-      } else {
-        baseH = baseW / aspect;
-      }
-
-      const drawW = baseW * scale;
-      const drawH = baseH * scale;
-      const drawX = (centerX - drawW / 2) + geserX;
-      const drawY = (centerY - drawH / 2) + geserY;
-
-      ctx.drawImage(userImg, drawX, drawY, drawW, drawH);
-    } else {
-      ctx.fillStyle = '#888888';
-      ctx.font = '24px sans-serif';
-      ctx.fillText('Foto Peserta', centerX, centerY + 8);
-    }
-    ctx.restore();
-
-    ctx.beginPath();
-    ctx.arc(centerX, centerY, radius + 4, 0, Math.PI * 2);
-    ctx.strokeStyle = '#f3ba2f';
-    ctx.lineWidth = 6;
-    ctx.stroke();
-
-    const namaTeks = (inputNama.value.trim() || 'YOUR NAME').toUpperCase();
-    const peranTeks = inputPeran.value.trim() || 'Your role / community';
-
-    ctx.fillStyle = '#ffffff';
-    ctx.font = 'bold 38px sans-serif';
-    ctx.fillText(namaTeks, w / 2, 685);
-
-    ctx.fillStyle = '#f3ba2f';
-    ctx.font = '26px sans-serif';
-    ctx.fillText(peranTeks, w / 2, 730);
-
-    ctx.fillStyle = '#888888';
-    ctx.font = '16px sans-serif';
-    ctx.fillText('D A T E', w / 2, 810);
-
-    ctx.fillStyle = '#ffffff';
-    ctx.font = 'bold 24px sans-serif';
-    ctx.fillText('20 DECEMBER 2026', w / 2, 842);
-
-    ctx.fillStyle = '#888888';
-    ctx.font = '16px sans-serif';
-    ctx.fillText('V E N U E', w / 2, 900);
-
-    ctx.fillStyle = '#ffffff';
-    ctx.font = 'bold 24px sans-serif';
-    ctx.fillText('PAOPIA COFFEE, PANGO', w / 2, 932);
-
-    ctx.fillStyle = '#f3ba2f';
-    ctx.font = '16px sans-serif';
-    ctx.fillText('C O M M U N I T Y   P A R T N E R', w / 2, 990);
-
-    ctx.fillStyle = '#ffffff';
-    ctx.font = 'bold 20px sans-serif';
-    ctx.fillText('ACEH BLOCKCHAIN COMMUNITY', w / 2, 1020);
+  const cx=w/2,cy=475,r=140;
+  ctx.save();ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.closePath();ctx.fillStyle='#1c202b';ctx.fill();ctx.clip();
+  if(userImg){
+    const asp=userImg.width/userImg.height,sc=parseFloat(zoomFoto.value),gx=parseFloat(posX.value),gy=parseFloat(posY.value);
+    let bw=r*2,bh=r*2;if(asp>1)bw=bh*asp;else bh=bw/asp;
+    const dw=bw*sc,dh=bh*sc;
+    ctx.drawImage(userImg,(cx-dw/2)+gx,(cy-dh/2)+gy,dw,dh);
+  }else{
+    ctx.fillStyle='#888';ctx.font='24px sans-serif';ctx.fillText('Foto Peserta',cx,cy+8);
   }
+  ctx.restore();
+  ctx.beginPath();ctx.arc(cx,cy,r+4,0,Math.PI*2);ctx.strokeStyle='#f3ba2f';ctx.lineWidth=6;ctx.stroke();
 
-  gambarKartu();
+  ctx.fillStyle='#fff';ctx.font='bold 38px sans-serif';ctx.fillText((inputNama.value.trim()||'YOUR NAME').toUpperCase(),w/2,685);
+  ctx.fillStyle='#f3ba2f';ctx.font='26px sans-serif';ctx.fillText(inputPeran.value.trim()||'Your role / community',w/2,730);
+  ctx.fillStyle='#888';ctx.font='16px sans-serif';ctx.fillText('D A T E',w/2,810);
+  ctx.fillStyle='#fff';ctx.font='bold 24px sans-serif';ctx.fillText('20 DECEMBER 2026',w/2,842);
+  ctx.fillStyle='#888';ctx.font='16px sans-serif';ctx.fillText('V E N U E',w/2,900);
+  ctx.fillStyle='#fff';ctx.font='bold 24px sans-serif';ctx.fillText('PAOPIA COFFEE, PANGO',w/2,932);
+  ctx.fillStyle='#f3ba2f';ctx.font='16px sans-serif';ctx.fillText('C O M M U N I T Y   P A R T N E R',w/2,990);
+  ctx.fillStyle='#fff';ctx.font='bold 20px sans-serif';ctx.fillText('ACEH BLOCKCHAIN COMMUNITY',w/2,1020);
+}
+gambarKartu();
 
-  inputNama.addEventListener('input', gambarKartu);
-  inputPeran.addEventListener('input', gambarKartu);
-  posY.addEventListener('input', gambarKartu);
-  posX.addEventListener('input', gambarKartu);
-  zoomFoto.addEventListener('input', gambarKartu);
+[inputNama,inputPeran,posY,posX,zoomFoto].forEach(el=>el.addEventListener('input',gambarKartu));
 
-  // Fitur Drag (Tarik Langsung pakai Mouse / Sentuh Layar HP)
-  function mulaiGeser(clientX, clientY) {
-    if (!userImg) return;
-    isDragging = true;
-    startX = clientX;
-    startY = clientY;
-  }
+function mulai(x,y){if(!userImg)return;isDragging=true;startX=x;startY=y}
+function geser(x,y){
+  if(!isDragging||!userImg)return;
+  posX.value=Math.max(-250,Math.min(250,parseFloat(posX.value)+(x-startX)*2));
+  posY.value=Math.max(-250,Math.min(250,parseFloat(posY.value)+(y-startY)*2));
+  startX=x;startY=y;gambarKartu();
+}
+canvas.addEventListener('mousedown',e=>mulai(e.clientX,e.clientY));
+window.addEventListener('mousemove',e=>geser(e.clientX,e.clientY));
+window.addEventListener('mouseup',()=>isDragging=false);
+canvas.addEventListener('touchstart',e=>{if(e.touches.length===1)mulai(e.touches[0].clientX,e.touches[0].clientY)});
+canvas.addEventListener('touchmove',e=>{if(e.touches.length===1){e.preventDefault();geser(e.touches[0].clientX,e.touches[0].clientY)}},{passive:false});
+canvas.addEventListener('touchend',()=>isDragging=false);
 
-  function sedangGeser(clientX, clientY) {
-    if (!isDragging || !userImg) return;
-    const dx = (clientX - startX) * 2;
-    const dy = (clientY - startY) * 2;
-    startX = clientX;
-    startY = clientY;
+inputFoto.addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=ev=>{
+    const img=new Image();
+    img.onload=()=>{userImg=img;posY.value=40;posX.value=0;zoomFoto.value=1;gambarKartu()};
+    img.src=ev.target.result;
+  };
+  r.readAsDataURL(f);
+});
 
-    posX.value = Math.max(-250, Math.min(250, parseFloat(posX.value) + dx));
-    posY.value = Math.max(-250, Math.min(250, parseFloat(posY.value) + dy));
-    gambarKartu();
-  }
-
-  canvas.addEventListener('mousedown', (e) => mulaiGeser(e.clientX, e.clientY));
-  window.addEventListener('mousemove', (e) => sedangGeser(e.clientX, e.clientY));
-  window.addEventListener('mouseup', () => isDragging = false);
-
-  canvas.addEventListener('touchstart', (e) => {
-    if (e.touches.length === 1) mulaiGeser(e.touches[0].clientX, e.touches[0].clientY);
-  });
-  canvas.addEventListener('touchmove', (e) => {
-    if (e.touches.length === 1) {
-      e.preventDefault();
-      sedangGeser(e.touches[0].clientX, e.touches[0].clientY);
-    }
-  }, { passive: false });
-  canvas.addEventListener('touchend', () => isDragging = false);
-
-  inputFoto.addEventListener('change', function(e) {
-    const file = e.target.files[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onload = function(event) {
-        const img = new Image();
-        img.onload = function() {
-          userImg = img;
-          posY.value = 40;
-          posX.value = 0;
-          zoomFoto.value = 1;
-          gambarKartu();
-        };
+btnUnduh.addEventListener('click',()=>{
+  const a=document.createElement('a');
+  a.download='Absensi-Web3-'+(inputNama.value.trim()||'Peserta').replace(/\s+/g,'-')+'.png';
+  a.href=canvas.toDataURL('image/png');a.click();
+});
+</script>
+</body>
+</html>
