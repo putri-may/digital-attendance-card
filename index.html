@@ -63,8 +63,8 @@ const logoABC=new Image();logoABC.src='logo-abc.png.jpeg';logoABC.onload=gambarK
 function gambarWatermarkBinance(cx,cy,size,color){
   ctx.save();ctx.translate(cx,cy);ctx.rotate(Math.PI/4);
   const u=size/7.07;ctx.fillStyle=color;
-  ctx.beginPath();ctx.moveTo(-2.5*u,-2.5*u);ctx.lineTo(1.5*u,-2.5*u);ctx.lineTo(1.5*u,-1.5*u);ctx.lineTo(-1.5*u,-1.5*u);ctx.lineTo(-1.5*u,1.5*u);ctx.lineTo(-2.5*u,1.5*u);ctx.closePath();ctx.fill();
-  ctx.beginPath();ctx.moveTo(2.5*u,2.5*u);ctx.lineTo(-1.5*u,2.5*u);ctx.lineTo(-1.5*u,1.5*u);ctx.lineTo(1.5*u,1.5*u);ctx.lineTo(1.5*u,-1.5*u);ctx.lineTo(2.5*u,-1.5*u);ctx.closePath();ctx.fill();
+  ctx.beginPath();ctx.moveTo(-2.5*u,-2.5*u);ctx.lineTo(0.5*u,-2.5*u);ctx.lineTo(0.5*u,-1.5*u);ctx.lineTo(-1.5*u,-1.5*u);ctx.lineTo(-1.5*u,0.5*u);ctx.lineTo(-2.5*u,0.5*u);ctx.closePath();ctx.fill();
+  ctx.beginPath();ctx.moveTo(2.5*u,2.5*u);ctx.lineTo(-0.5*u,2.5*u);ctx.lineTo(-0.5*u,1.5*u);ctx.lineTo(1.5*u,1.5*u);ctx.lineTo(1.5*u,-0.5*u);ctx.lineTo(2.5*u,-0.5*u);ctx.closePath();ctx.fill();
   ctx.fillRect(-0.5*u,-0.5*u,u,u);ctx.fillRect(-2.5*u,1.5*u,u,u);ctx.fillRect(1.5*u,-2.5*u,u,u);
   ctx.restore();
 }
