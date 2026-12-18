@@ -46,16 +46,14 @@ canvas:active{cursor:grabbing}
 const canvas=document.getElementById('kartuCanvas'),ctx=canvas.getContext('2d'),inputFoto=document.getElementById('inputFoto'),inputNama=document.getElementById('inputNama'),inputPeran=document.getElementById('inputPeran'),btnUnduh=document.getElementById('btnUnduh'),posY=document.getElementById('posY'),posX=document.getElementById('posX'),zoomFoto=document.getElementById('zoomFoto');
 let userImg=null,isDragging=false,startX=0,startY=0,cleanLogoBinance=null;
 
-const rawLogoBinance=new Image();
-rawLogoBinance.src='logo-binace.png.jpeg';
+const rawLogoBinance=new Image();rawLogoBinance.src='logo-binace.png.jpeg';
 rawLogoBinance.onload=function(){
-  const off=document.createElement('canvas');
-  off.width=rawLogoBinance.naturalWidth;off.height=rawLogoBinance.naturalHeight;
+  const off=document.createElement('canvas');off.width=rawLogoBinance.naturalWidth;off.height=rawLogoBinance.naturalHeight;
   const octx=off.getContext('2d');octx.drawImage(rawLogoBinance,0,0);
   const imgData=octx.getImageData(0,0,off.width,off.height),d=imgData.data;
   for(let i=0;i<d.length;i+=4){
-    const brightness=(d[i]+d[i+1]+d[i+2])/3;
-    if(brightness<60){d[i+3]=0;}else{d[i]=17;d[i+1]=19;d[i+2]=25;d[i+3]=Math.min(255,(brightness-60)*2.5);}
+    const br=(d[i]+d[i+1]+d[i+2])/3;
+    if(br<60)d[i+3]=0;else{d[i]=17;d[i+1]=19;d[i+2]=25;d[i+3]=Math.min(255,(br-60)*2.5);}
   }
   octx.putImageData(imgData,0,0);cleanLogoBinance=off;gambarKartu();
 };
@@ -64,11 +62,10 @@ const logoABC=new Image();logoABC.src='logo-abc.png.jpeg';logoABC.onload=gambarK
 
 function gambarWatermarkBinance(cx,cy,size,color){
   ctx.save();ctx.translate(cx,cy);ctx.rotate(Math.PI/4);
-  const s=size/Math.SQRT2,t=s*0.21,g=s*0.14,half=s/2;
-  ctx.fillStyle=color;
-  ctx.beginPath();ctx.moveTo(-half,-half);ctx.lineTo(half-g,-half);ctx.lineTo(half-g,-half+t);ctx.lineTo(-half+t,-half+t);ctx.lineTo(-half+t,half-g);ctx.lineTo(-half,half-g);ctx.closePath();ctx.fill();
-  ctx.beginPath();ctx.moveTo(half,half);ctx.lineTo(-half+g,half);ctx.lineTo(-half+g,half-t);ctx.lineTo(half-t,half-t);ctx.lineTo(half-t,-half+g);ctx.lineTo(half,-half+g);ctx.closePath();ctx.fill();
-  ctx.fillRect(-t/2,-t/2,t,t);ctx.fillRect(-half,half-t,t,t);ctx.fillRect(half-t,-half,t,t);
+  const u=size/7.07;ctx.fillStyle=color;
+  ctx.beginPath();ctx.moveTo(-2.5*u,-2.5*u);ctx.lineTo(1.5*u,-2.5*u);ctx.lineTo(1.5*u,-1.5*u);ctx.lineTo(-1.5*u,-1.5*u);ctx.lineTo(-1.5*u,1.5*u);ctx.lineTo(-2.5*u,1.5*u);ctx.closePath();ctx.fill();
+  ctx.beginPath();ctx.moveTo(2.5*u,2.5*u);ctx.lineTo(-1.5*u,2.5*u);ctx.lineTo(-1.5*u,1.5*u);ctx.lineTo(1.5*u,1.5*u);ctx.lineTo(1.5*u,-1.5*u);ctx.lineTo(2.5*u,-1.5*u);ctx.closePath();ctx.fill();
+  ctx.fillRect(-0.5*u,-0.5*u,u,u);ctx.fillRect(-2.5*u,1.5*u,u,u);ctx.fillRect(1.5*u,-2.5*u,u,u);
   ctx.restore();
 }
 
@@ -77,18 +74,15 @@ function gambarKartu(){
   grad.addColorStop(0,'#FCE07B');grad.addColorStop(0.45,'#F3BA2F');grad.addColorStop(1,'#D69412');
   ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);
 
-  gambarWatermarkBinance(625,235,340,'rgba(120,72,0,0.22)');
-  gambarWatermarkBinance(95,755,360,'rgba(120,72,0,0.22)');
+  gambarWatermarkBinance(630,235,340,'rgba(120,72,0,0.22)');
+  gambarWatermarkBinance(90,755,360,'rgba(120,72,0,0.22)');
 
-  ctx.strokeStyle='rgba(17,19,25,0.25)';ctx.lineWidth=3;ctx.strokeRect(28,28,w-56,h-56);
-  ctx.textAlign='center';
+  ctx.strokeStyle='rgba(17,19,25,0.25)';ctx.lineWidth=3;ctx.strokeRect(28,28,w-56,h-56);ctx.textAlign='center';
 
   if(cleanLogoBinance){
     const bW=380,bH=bW*(cleanLogoBinance.height/cleanLogoBinance.width),bX=(w-bW)/2,bY=45;
     ctx.drawImage(cleanLogoBinance,bX,bY,bW,bH);
-  }else{
-    ctx.fillStyle='#111319';ctx.font='800 24px sans-serif';ctx.fillText('BINANCE ACADEMY',w/2,96);
-  }
+  }else{ctx.fillStyle='#111319';ctx.font='800 24px sans-serif';ctx.fillText('BINANCE ACADEMY',w/2,96);}
 
   ctx.strokeStyle='#111319';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(w/2-22,135);ctx.lineTo(w/2+22,135);ctx.stroke();
   ctx.fillStyle='#111319';ctx.font='900 44px sans-serif';ctx.fillText('THE WEB3 YEAR',w/2,188);ctx.fillText('END GATHERING',w/2,240);
@@ -99,10 +93,8 @@ function gambarKartu(){
   if(userImg){
     const asp=userImg.width/userImg.height,sc=parseFloat(zoomFoto.value),gx=parseFloat(posX.value),gy=parseFloat(posY.value);
     let bw=r*2,bh=r*2;if(asp>1)bw=bh*asp;else bh=bw/asp;
-    const dw=bw*sc,dh=bh*sc;ctx.drawImage(userImg,(cx-dw/2)+gx,(cy-dh/2)+gy,dw,dh);
-  }else{
-    ctx.fillStyle='#F3BA2F';ctx.beginPath();ctx.arc(cx,cy-25,42,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(cx,cy+95,78,Math.PI,0);ctx.fill();
-  }
+    ctx.drawImage(userImg,(cx-(bw*sc)/2)+gx,(cy-(bh*sc)/2)+gy,bw*sc,bh*sc);
+  }else{ctx.fillStyle='#F3BA2F';ctx.beginPath();ctx.arc(cx,cy-25,42,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(cx,cy+95,78,Math.PI,0);ctx.fill();}
   ctx.restore();
 
   ctx.beginPath();ctx.arc(cx,cy,r+5,0,Math.PI*2);ctx.strokeStyle='#111319';ctx.lineWidth=7;ctx.stroke();
@@ -111,7 +103,6 @@ function gambarKartu(){
   ctx.fillStyle='#111319';ctx.font='900 42px sans-serif';ctx.fillText(inputNama.value.trim()||'Your name',w/2,668);
   ctx.fillStyle='#1E2028';ctx.font='700 24px sans-serif';ctx.fillText(inputPeran.value.trim()||'Your role',w/2,708);
   ctx.fillStyle='#2B2618';ctx.font='600 20px sans-serif';ctx.fillText('will be attending at Coffee Chat Aceh',w/2,742);
-
   ctx.fillStyle='#3D351E';ctx.font='800 15px sans-serif';ctx.fillText('D A T E',w/2,800);
   ctx.fillStyle='#111319';ctx.font='800 23px sans-serif';ctx.fillText('20 December 2026',w/2,830);
   ctx.fillStyle='#3D351E';ctx.font='800 15px sans-serif';ctx.fillText('V E N U E',w/2,884);
@@ -122,32 +113,24 @@ function gambarKartu(){
     const aW=220,aH=aW*(logoABC.naturalHeight/logoABC.naturalWidth),aX=(w-aW)/2,aY=982;
     ctx.save();ctx.beginPath();ctx.roundRect(aX,aY,aW,aH,10);ctx.clip();ctx.drawImage(logoABC,aX,aY,aW,aH);ctx.restore();
     ctx.beginPath();ctx.roundRect(aX,aY,aW,aH,10);ctx.strokeStyle='#111319';ctx.lineWidth=2;ctx.stroke();
-  }else{
-    ctx.fillStyle='#111319';ctx.font='800 20px sans-serif';ctx.fillText('ACEH BLOCKCHAIN COMMUNITY',w/2,1015);
-  }
+  }else{ctx.fillStyle='#111319';ctx.font='800 20px sans-serif';ctx.fillText('ACEH BLOCKCHAIN COMMUNITY',w/2,1015);}
 }
 gambarKartu();
 
 [inputNama,inputPeran,posY,posX,zoomFoto].forEach(el=>el.addEventListener('input',gambarKartu));
 function mulai(x,y){if(!userImg)return;isDragging=true;startX=x;startY=y}
 function geser(x,y){if(!isDragging||!userImg)return;posX.value=Math.max(-600,Math.min(600,parseFloat(posX.value)+(x-startX)*2));posY.value=Math.max(-600,Math.min(600,parseFloat(posY.value)+(y-startY)*2));startX=x;startY=y;gambarKartu()}
-canvas.addEventListener('mousedown',e=>mulai(e.clientX,e.clientY));
-window.addEventListener('mousemove',e=>geser(e.clientX,e.clientY));
-window.addEventListener('mouseup',()=>isDragging=false);
+canvas.addEventListener('mousedown',e=>mulai(e.clientX,e.clientY));window.addEventListener('mousemove',e=>geser(e.clientX,e.clientY));window.addEventListener('mouseup',()=>isDragging=false);
 canvas.addEventListener('touchstart',e=>{if(e.touches.length===1)mulai(e.touches[0].clientX,e.touches[0].clientY)});
 canvas.addEventListener('touchmove',e=>{if(e.touches.length===1){e.preventDefault();geser(e.touches[0].clientX,e.touches[0].clientY)}},{passive:false});
 canvas.addEventListener('touchend',()=>isDragging=false);
 
 inputFoto.addEventListener('change',e=>{
-  const f=e.target.files[0];if(!f)return;
-  const r=new FileReader();
-  r.onload=ev=>{const img=new Image();img.onload=()=>{userImg=img;posY.value=40;posX.value=0;zoomFoto.value=1;gambarKartu()};img.src=ev.target.result};
-  r.readAsDataURL(f);
+  const f=e.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=ev=>{const img=new Image();img.onload=()=>{userImg=img;posY.value=40;posX.value=0;zoomFoto.value=1;gambarKartu()};img.src=ev.target.result};r.readAsDataURL(f);
 });
 btnUnduh.addEventListener('click',()=>{
-  const a=document.createElement('a');
-  a.download='Coffee-Chat-Aceh-'+(inputNama.value.trim()||'Peserta').replace(/\s+/g,'-')+'.png';
-  a.href=canvas.toDataURL('image/png');a.click();
+  const a=document.createElement('a');a.download='Coffee-Chat-Aceh-'+(inputNama.value.trim()||'Peserta').replace(/\s+/g,'-')+'.png';a.href=canvas.toDataURL('image/png');a.click();
 });
 </script>
 </body>
