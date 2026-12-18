@@ -60,13 +60,13 @@ rawLogo.onload=function(){
         const al=Math.min(255,(br-60)*2.5);
         d[i]=17;d[i+1]=19;d[i+2]=25;d[i+3]=al;
         wdat[i]=120;wdat[i+1]=72;wdat[i+2]=0;wdat[i+3]=al;
-        if(x<W*0.28&&al>80){if(x<minX)minX=x;if(x>maxX)maxX=x;if(y<minY)minY=y;if(y>maxY)maxY=y;}
+        if(x<W*0.18&&al>80){if(x<minX)minX=x;if(x>maxX)maxX=x;if(y<minY)minY=y;if(y>maxY)maxY=y;}
       }
     }
   }
   octx.putImageData(id,0,0);cleanLogo=off;wmCtx.putImageData(wd,0,0);
   if(maxX>minX&&maxY>minY){
-    const pad=4,cw=(maxX-minX)+pad*2,ch=(maxY-minY)+pad*2,sz=Math.max(cw,ch),crop=document.createElement('canvas');
+    const pad=2,cw=(maxX-minX)+pad*2,ch=(maxY-minY)+pad*2,sz=Math.max(cw,ch),crop=document.createElement('canvas');
     crop.width=crop.height=sz;crop.getContext('2d').drawImage(wmOff,minX-pad,minY-pad,cw,ch,(sz-cw)/2,(sz-ch)/2,cw,ch);wmIcon=crop;
   }
   gambarKartu();
@@ -81,8 +81,8 @@ function gambarKartu(){
 
   if(wmIcon){
     ctx.save();ctx.globalAlpha=0.22;
-    ctx.drawImage(wmIcon,460,65,340,340);
-    ctx.drawImage(wmIcon,-90,575,360,360);
+    ctx.drawImage(wmIcon,470,70,330,330);
+    ctx.drawImage(wmIcon,-80,580,350,350);
     ctx.restore();
   }
 
