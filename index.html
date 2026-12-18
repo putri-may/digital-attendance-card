@@ -43,49 +43,52 @@ canvas:active{cursor:grabbing}
   <div class="preview-box"><canvas id="kartuCanvas" width="720" height="1140"></canvas></div>
 </div>
 <script>
-const canvas=document.getElementById('kartuCanvas'),ctx=canvas.getContext('2d'),inputFoto=document.getElementById('inputFoto'),inputNama=document.getElementById('inputNama'),inputPeran=document.getElementById('inputPeran'),btnUnduh=document.getElementById('btnUnduh'),posY=document.getElementById('posY'),posX=document.getElementById('posX'),zoomFoto=document.getElementById('zoomFoto');
-let userImg=null,isDragging=false,startX=0,startY=0,cleanLogoBinance=null;
+const c=document.getElementById('kartuCanvas'),ctx=c.getContext('2d'),iFoto=document.getElementById('inputFoto'),iNama=document.getElementById('inputNama'),iPeran=document.getElementById('inputPeran'),bUnduh=document.getElementById('btnUnduh'),pY=document.getElementById('posY'),pX=document.getElementById('posX'),zFoto=document.getElementById('zoomFoto');
+let uImg=null,drag=false,sX=0,sY=0,cleanLogo=null,wmIcon=null;
 
-const rawLogoBinance=new Image();rawLogoBinance.src='logo-binace.png.jpeg';
-rawLogoBinance.onload=function(){
-  const off=document.createElement('canvas');off.width=rawLogoBinance.naturalWidth;off.height=rawLogoBinance.naturalHeight;
-  const octx=off.getContext('2d');octx.drawImage(rawLogoBinance,0,0);
-  const imgData=octx.getImageData(0,0,off.width,off.height),d=imgData.data;
-  for(let i=0;i<d.length;i+=4){
-    const br=(d[i]+d[i+1]+d[i+2])/3;
-    if(br<60)d[i+3]=0;else{d[i]=17;d[i+1]=19;d[i+2]=25;d[i+3]=Math.min(255,(br-60)*2.5);}
+const rawLogo=new Image();rawLogo.src='logo-binace.png.jpeg';
+rawLogo.onload=function(){
+  const W=rawLogo.naturalWidth,H=rawLogo.naturalHeight,off=document.createElement('canvas'),wmOff=document.createElement('canvas');
+  off.width=wmOff.width=W;off.height=wmOff.height=H;
+  const octx=off.getContext('2d'),wmCtx=wmOff.getContext('2d');octx.drawImage(rawLogo,0,0);
+  const id=octx.getImageData(0,0,W,H),d=id.data,wd=wmCtx.createImageData(W,H),wdat=wd.data;
+  let minX=W,maxX=0,minY=H,maxY=0;
+  for(let y=0;y<H;y++){
+    for(let x=0;x<W;x++){
+      const i=(y*W+x)*4,br=(d[i]+d[i+1]+d[i+2])/3;
+      if(br<60){d[i+3]=wdat[i+3]=0;}else{
+        const al=Math.min(255,(br-60)*2.5);
+        d[i]=17;d[i+1]=19;d[i+2]=25;d[i+3]=al;
+        wdat[i]=120;wdat[i+1]=72;wdat[i+2]=0;wdat[i+3]=al;
+        if(x<W*0.28&&al>80){if(x<minX)minX=x;if(x>maxX)maxX=x;if(y<minY)minY=y;if(y>maxY)maxY=y;}
+      }
+    }
   }
-  octx.putImageData(imgData,0,0);cleanLogoBinance=off;gambarKartu();
+  octx.putImageData(id,0,0);cleanLogo=off;wmCtx.putImageData(wd,0,0);
+  if(maxX>minX&&maxY>minY){
+    const pad=4,cw=(maxX-minX)+pad*2,ch=(maxY-minY)+pad*2,sz=Math.max(cw,ch),crop=document.createElement('canvas');
+    crop.width=crop.height=sz;crop.getContext('2d').drawImage(wmOff,minX-pad,minY-pad,cw,ch,(sz-cw)/2,(sz-ch)/2,cw,ch);wmIcon=crop;
+  }
+  gambarKartu();
 };
 
 const logoABC=new Image();logoABC.src='logo-abc.png.jpeg';logoABC.onload=gambarKartu;
 
-function gambarWatermarkBinance(cx,cy,size,color){
-  ctx.save();ctx.translate(cx,cy);ctx.rotate(Math.PI/4);
-  const u=size/8.485;ctx.fillStyle=color;
-  // Chevron V Atas (grid 6x6 standar resmi Binance)
-  ctx.beginPath();ctx.moveTo(-3*u,-3*u);ctx.lineTo(1*u,-3*u);ctx.lineTo(1*u,-2*u);ctx.lineTo(-2*u,-2*u);ctx.lineTo(-2*u,1*u);ctx.lineTo(-3*u,1*u);ctx.closePath();ctx.fill();
-  // Chevron V Bawah
-  ctx.beginPath();ctx.moveTo(3*u,3*u);ctx.lineTo(-1*u,3*u);ctx.lineTo(-1*u,2*u);ctx.lineTo(2*u,2*u);ctx.lineTo(2*u,-1*u);ctx.lineTo(3*u,-1*u);ctx.closePath();ctx.fill();
-  // Wajik Tengah + Wajik Kiri + Wajik Kanan
-  ctx.fillRect(-0.5*u,-0.5*u,u,u);ctx.fillRect(-3*u,2*u,u,u);ctx.fillRect(2*u,-3*u,u,u);
-  ctx.restore();
-}
-
 function gambarKartu(){
-  const w=canvas.width,h=canvas.height,grad=ctx.createLinearGradient(0,0,w,h);
-  grad.addColorStop(0,'#FCE07B');grad.addColorStop(0.45,'#F3BA2F');grad.addColorStop(1,'#D69412');
-  ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);
+  const w=c.width,h=c.height,g=ctx.createLinearGradient(0,0,w,h);
+  g.addColorStop(0,'#FCE07B');g.addColorStop(0.45,'#F3BA2F');g.addColorStop(1,'#D69412');
+  ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
 
-  gambarWatermarkBinance(630,235,340,'rgba(120,72,0,0.22)');
-  gambarWatermarkBinance(90,755,360,'rgba(120,72,0,0.22)');
+  if(wmIcon){
+    ctx.save();ctx.globalAlpha=0.22;
+    ctx.drawImage(wmIcon,460,65,340,340);
+    ctx.drawImage(wmIcon,-90,575,360,360);
+    ctx.restore();
+  }
 
   ctx.strokeStyle='rgba(17,19,25,0.25)';ctx.lineWidth=3;ctx.strokeRect(28,28,w-56,h-56);ctx.textAlign='center';
-
-  if(cleanLogoBinance){
-    const bW=380,bH=bW*(cleanLogoBinance.height/cleanLogoBinance.width),bX=(w-bW)/2,bY=45;
-    ctx.drawImage(cleanLogoBinance,bX,bY,bW,bH);
-  }else{ctx.fillStyle='#111319';ctx.font='800 24px sans-serif';ctx.fillText('BINANCE ACADEMY',w/2,96);}
+  if(cleanLogo){const bW=380,bH=bW*(cleanLogo.height/cleanLogo.width);ctx.drawImage(cleanLogo,(w-bW)/2,45,bW,bH);}
+  else{ctx.fillStyle='#111319';ctx.font='800 24px sans-serif';ctx.fillText('BINANCE ACADEMY',w/2,96);}
 
   ctx.strokeStyle='#111319';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(w/2-22,135);ctx.lineTo(w/2+22,135);ctx.stroke();
   ctx.fillStyle='#111319';ctx.font='900 44px sans-serif';ctx.fillText('THE WEB3 YEAR',w/2,188);ctx.fillText('END GATHERING',w/2,240);
@@ -93,18 +96,18 @@ function gambarKartu(){
 
   const cx=w/2,cy=454,r=140;
   ctx.save();ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.closePath();ctx.fillStyle='#1A1D26';ctx.fill();ctx.clip();
-  if(userImg){
-    const asp=userImg.width/userImg.height,sc=parseFloat(zoomFoto.value),gx=parseFloat(posX.value),gy=parseFloat(posY.value);
+  if(uImg){
+    const asp=uImg.width/uImg.height,sc=parseFloat(zFoto.value),gx=parseFloat(pX.value),gy=parseFloat(pY.value);
     let bw=r*2,bh=r*2;if(asp>1)bw=bh*asp;else bh=bw/asp;
-    ctx.drawImage(userImg,(cx-(bw*sc)/2)+gx,(cy-(bh*sc)/2)+gy,bw*sc,bh*sc);
+    ctx.drawImage(uImg,(cx-(bw*sc)/2)+gx,(cy-(bh*sc)/2)+gy,bw*sc,bh*sc);
   }else{ctx.fillStyle='#F3BA2F';ctx.beginPath();ctx.arc(cx,cy-25,42,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(cx,cy+95,78,Math.PI,0);ctx.fill();}
   ctx.restore();
 
   ctx.beginPath();ctx.arc(cx,cy,r+5,0,Math.PI*2);ctx.strokeStyle='#111319';ctx.lineWidth=7;ctx.stroke();
   ctx.save();ctx.setLineDash([10,8]);ctx.beginPath();ctx.arc(cx,cy,r+20,0,Math.PI*2);ctx.strokeStyle='#111319';ctx.lineWidth=3.5;ctx.stroke();ctx.restore();
 
-  ctx.fillStyle='#111319';ctx.font='900 42px sans-serif';ctx.fillText(inputNama.value.trim()||'Your name',w/2,668);
-  ctx.fillStyle='#1E2028';ctx.font='700 24px sans-serif';ctx.fillText(inputPeran.value.trim()||'Your role',w/2,708);
+  ctx.fillStyle='#111319';ctx.font='900 42px sans-serif';ctx.fillText(iNama.value.trim()||'Your name',w/2,668);
+  ctx.fillStyle='#1E2028';ctx.font='700 24px sans-serif';ctx.fillText(iPeran.value.trim()||'Your role',w/2,708);
   ctx.fillStyle='#2B2618';ctx.font='600 20px sans-serif';ctx.fillText('will be attending at Coffee Chat Aceh',w/2,742);
   ctx.fillStyle='#3D351E';ctx.font='800 15px sans-serif';ctx.fillText('D A T E',w/2,800);
   ctx.fillStyle='#111319';ctx.font='800 23px sans-serif';ctx.fillText('20 December 2026',w/2,830);
@@ -120,20 +123,20 @@ function gambarKartu(){
 }
 gambarKartu();
 
-[inputNama,inputPeran,posY,posX,zoomFoto].forEach(el=>el.addEventListener('input',gambarKartu));
-function mulai(x,y){if(!userImg)return;isDragging=true;startX=x;startY=y}
-function geser(x,y){if(!isDragging||!userImg)return;posX.value=Math.max(-600,Math.min(600,parseFloat(posX.value)+(x-startX)*2));posY.value=Math.max(-600,Math.min(600,parseFloat(posY.value)+(y-startY)*2));startX=x;startY=y;gambarKartu()}
-canvas.addEventListener('mousedown',e=>mulai(e.clientX,e.clientY));window.addEventListener('mousemove',e=>geser(e.clientX,e.clientY));window.addEventListener('mouseup',()=>isDragging=false);
-canvas.addEventListener('touchstart',e=>{if(e.touches.length===1)mulai(e.touches[0].clientX,e.touches[0].clientY)});
-canvas.addEventListener('touchmove',e=>{if(e.touches.length===1){e.preventDefault();geser(e.touches[0].clientX,e.touches[0].clientY)}},{passive:false});
-canvas.addEventListener('touchend',()=>isDragging=false);
+[iNama,iPeran,pY,pX,zFoto].forEach(el=>el.addEventListener('input',gambarKartu));
+function mulai(x,y){if(!uImg)return;drag=true;sX=x;sY=y}
+function geser(x,y){if(!drag||!uImg)return;pX.value=Math.max(-600,Math.min(600,parseFloat(pX.value)+(x-sX)*2));pY.value=Math.max(-600,Math.min(600,parseFloat(pY.value)+(y-sY)*2));sX=x;sY=y;gambarKartu()}
+c.addEventListener('mousedown',e=>mulai(e.clientX,e.clientY));window.addEventListener('mousemove',e=>geser(e.clientX,e.clientY));window.addEventListener('mouseup',()=>drag=false);
+c.addEventListener('touchstart',e=>{if(e.touches.length===1)mulai(e.touches[0].clientX,e.touches[0].clientY)});
+c.addEventListener('touchmove',e=>{if(e.touches.length===1){e.preventDefault();geser(e.touches[0].clientX,e.touches[0].clientY)}},{passive:false});
+c.addEventListener('touchend',()=>drag=false);
 
-inputFoto.addEventListener('change',e=>{
+iFoto.addEventListener('change',e=>{
   const f=e.target.files[0];if(!f)return;const r=new FileReader();
-  r.onload=ev=>{const img=new Image();img.onload=()=>{userImg=img;posY.value=40;posX.value=0;zoomFoto.value=1;gambarKartu()};img.src=ev.target.result};r.readAsDataURL(f);
+  r.onload=ev=>{const img=new Image();img.onload=()=>{uImg=img;pY.value=40;pX.value=0;zFoto.value=1;gambarKartu()};img.src=ev.target.result};r.readAsDataURL(f);
 });
-btnUnduh.addEventListener('click',()=>{
-  const a=document.createElement('a');a.download='Coffee-Chat-Aceh-'+(inputNama.value.trim()||'Peserta').replace(/\s+/g,'-')+'.png';a.href=canvas.toDataURL('image/png');a.click();
+bUnduh.addEventListener('click',()=>{
+  const a=document.createElement('a');a.download='Coffee-Chat-Aceh-'+(iNama.value.trim()||'Peserta').replace(/\s+/g,'-')+'.png';a.href=c.toDataURL('image/png');a.click();
 });
 </script>
 </body>
